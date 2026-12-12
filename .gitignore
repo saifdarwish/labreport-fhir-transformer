@@ -1,0 +1,29 @@
+# Build
+target/
+*.class
+dependency-reduced-pom.xml
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Lokale Daten und Werkzeuge (gehoeren nie ins Repository)
+/local/
+/tools/
+/vendor/
+*.local.*
+testdaten-raw/
+**/raw/
+.fhir/
+
+# Persoenliche Arbeitsnotizen
+NOTIZEN*.md

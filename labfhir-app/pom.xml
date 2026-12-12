@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>at.darwish.labfhir</groupId>
+        <artifactId>labfhir-parent</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>labfhir-app</artifactId>
+    <name>labfhir-app</name>
+    <description>Kommandozeile und Desktop-Oberflaeche.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>at.darwish.labfhir</groupId>
+            <artifactId>labfhir-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>at.darwish.labfhir</groupId>
+            <artifactId>labfhir-adapter-lx</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>at.darwish.labfhir</groupId>
+            <artifactId>labfhir-adapter-molis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+        </dependency>
+    </dependencies>
+</project>
