@@ -119,18 +119,33 @@ public class LxAdapter implements SourceAdapter {
             return null;
         }
         Element addr = Xml.child(org, addressTag);
-        String street = Xml.text(addr, "street");
+        String street;
+        String zip;
+        String city;
+        String country;
+        if (addr != null) {
+            street = Xml.text(addr, "street");
+            zip = Xml.text(addr, "zip");
+            city = Xml.text(addr, "locality");
+            country = Xml.text(addr, "country");
+        } else {
+            // older output: address fields directly in the organisation element
+            street = Xml.text(org, "Address");
+            zip = Xml.text(org, "Zip");
+            city = Xml.text(org, "City");
+            country = Xml.text(org, "Country");
+        }
         if (street != null) {
             // some street fields carry additional lines; keep only the street itself
             street = street.split(",")[0].strip();
         }
         return new Organization(
-                Xml.text(org, codeTag),
-                Xml.text(org, nameTag),
+                firstNonNull(Xml.text(org, codeTag), Xml.text(org, "Code")),
+                firstNonNull(Xml.text(org, nameTag), firstNonNull(Xml.text(org, "name"), Xml.text(org, "Name"))),
                 street,
-                Xml.text(addr, "zip"),
-                Xml.text(addr, "locality"),
-                Xml.text(addr, "country"));
+                zip,
+                city,
+                country);
     }
 
     private static List<Specimen> readSpecimens(Element root) {
@@ -181,13 +196,13 @@ public class LxAdapter implements SourceAdapter {
         return results;
     }
 
-    /** Test codes that carry administrative data instead of a result. */
+    /** Test codes that carry administrative data instead of a result (also any code ending in _ADM). */
     private static final java.util.Set<String> ADMINISTRATIVE_CODES = java.util.Set.of("POCT_USER");
 
     private static void addResult(List<LabResult> results, List<String> skipped, Element e,
                                   String groupCode, String groupName, String specimenId) {
         String testCode = Xml.text(e, "test", "test_code");
-        if (testCode != null && ADMINISTRATIVE_CODES.contains(testCode)) {
+        if (testCode != null && (ADMINISTRATIVE_CODES.contains(testCode) || testCode.endsWith("_ADM"))) {
             skipped.add(testCode);
             return;
         }

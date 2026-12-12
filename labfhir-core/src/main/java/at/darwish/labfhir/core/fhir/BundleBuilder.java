@@ -211,7 +211,13 @@ public final class BundleBuilder {
             if (src.code() != null) {
                 o.addIdentifier().setSystem(ns + "organization").setValue(src.code());
             }
-            o.setName(src.name());
+            String name = src.name();
+            if (name == null) {
+                // the EU profile requires a name; the code is the only label the source offers
+                name = src.code() != null ? src.code() : "unbekannt";
+                log.add(role, "name", Outcome.LOSSY, "kein Name in der Quelle, Kürzel als Name verwendet: " + name);
+            }
+            o.setName(name);
             if (src.street() != null || src.city() != null) {
                 Address a = o.addAddress();
                 if (src.street() != null) {
@@ -219,8 +225,8 @@ public final class BundleBuilder {
                 }
                 a.setPostalCode(src.postalCode()).setCity(src.city()).setCountry(src.country());
             }
-            log.add(role, "organization", Outcome.MAPPED, src.name());
-            text(o, src.name(), src.street() != null ? src.street() + ", " + Objects.toString(src.postalCode(), "")
+            log.add(role, "organization", src.name() != null ? Outcome.MAPPED : Outcome.LOSSY, name);
+            text(o, name, src.street() != null ? src.street() + ", " + Objects.toString(src.postalCode(), "")
                     + " " + Objects.toString(src.city(), "") : null);
             return o;
         }
@@ -313,10 +319,15 @@ public final class BundleBuilder {
                         "Messbedingung wird durch den LOINC-Code zum Vitalzeichen (Kernprofil der FHIR-Spezifikation)");
             }
             o.setSubject(ref(patient));
+            OffsetDateTime collected = collectedAt(r);
             if (r.measuredAt() != null) {
                 o.setEffective(dateTime(r.measuredAt()));
+            } else if (collected != null) {
+                // the EU profile requires effective[x]; the collection time is the clinically relevant time
+                o.setEffective(dateTime(collected));
+                log.add(scope, "effective", Outcome.LOSSY, "keine Messzeit in der Quelle, Abnahmezeit der Probe verwendet");
             } else {
-                log.add(scope, "effective", Outcome.UNMAPPED, "keine Messzeit in der Quelle");
+                log.add(scope, "effective", Outcome.UNMAPPED, "keine Messzeit und keine Abnahmezeit in der Quelle");
             }
             if (r.resultedAt() != null) {
                 o.setIssued(Date.from(r.resultedAt().toInstant()));
@@ -621,6 +632,15 @@ public final class BundleBuilder {
             }
             return report.results().stream().map(LabResult::measuredAt).filter(Objects::nonNull)
                     .min(Comparator.naturalOrder());
+        }
+
+        private OffsetDateTime collectedAt(LabResult r) {
+            List<at.darwish.labfhir.core.model.Specimen> all = report.specimens();
+            return all.stream()
+                    .filter(s -> r.specimenId() == null ? all.size() == 1 : r.specimenId().equals(s.identifier()))
+                    .map(at.darwish.labfhir.core.model.Specimen::collectedAt)
+                    .filter(java.util.Objects::nonNull)
+                    .findFirst().orElse(null);
         }
 
         private String material(LabResult r, Map<String, Specimen> specimens) {

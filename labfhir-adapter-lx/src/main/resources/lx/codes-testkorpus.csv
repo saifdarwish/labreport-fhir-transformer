@@ -1,5 +1,5 @@
 # Lokaler Code -> Zielcode (LOINC 2.83 bzw. ELGA_LaborparameterErgaenzung 1.8.0, geprueft gegen tx.fhir.org bzw. TermGit)
-# Enthaelt nur die Codes der synthetischen Testbefunde.
+# Enthaelt nur die Codes der synthetischen Testbefunde und der LX-Testdatensaetze (Testpatienten).
 # Suche: zuerst nach local_variant (Analysecode, enthaelt Material und Geraet), dann nach local_code + material, dann nach local_code.
 # system: leer = LOINC, ELGA = ELGA_LaborparameterErgaenzung
 # loinc_display_de: deutsche Anzeige aus LOINC (oesterreichische Variante de-AT, sonst de-DE)
@@ -32,3 +32,78 @@ O2KK;O2K;;;64799-0;Oxygen content in Capillary blood by calculation;tO2 Kapillar
 ;TEMP;;;8310-5;Body temperature;Körpertemperatur;equivalent;;Messbedingung, kein Laborwert
 ;FO2;;;3150-0;Inhaled oxygen concentration;O2 Konzentration inhaliert;equivalent;;Messbedingung, kein Laborwert
 ;BBEM;;;;;;unmatched;;Freitext-Bemerkung ohne passenden Ergebniscode
+# Weitere Codes aus den LX-Testdatensaetzen (arteriell, kapillaer, venoes, Urin-Teststreifen); Material steckt im Analysecode
+PHV;PHV;;;2746-6;pH of Venous blood;pH venös;equivalent;[pH];
+PHVABB;PH_BGA;;;2746-6;pH of Venous blood;pH venös;equivalent;[pH];
+PCO2V;PCO2V;;;2021-4;Carbon dioxide [Partial pressure] in Venous blood;pCO2 venös;equivalent;;
+PO2V;PO2V;;;2705-2;Oxygen [Partial pressure] in Venous blood;pO2 venös;equivalent;;
+THBV;THBV;;;30350-3;Hemoglobin [Mass/volume] in Venous blood;Totales Hämoglobin venös;equivalent;;
+HCTV;HCTV;;;41654-5;Hematocrit [Volume Fraction] of Venous blood by calculation;Hämatokrit venös;equivalent;;
+HCTVABB;HCT_BGA;;;41654-5;Hematocrit [Volume Fraction] of Venous blood by calculation;Hämatokrit venös;equivalent;;
+SO2V;SO2V;;;2711-0;Oxygen saturation in Venous blood;O2-Sättigung venös;equivalent;;
+COHBV;COHB;;;2032-1;Carboxyhemoglobin/Hemoglobin.total in Venous blood;Carboxyhämoglobin venös;equivalent;;
+HHBV;HHB;;;19227-8;Deoxyhemoglobin/Hemoglobin.total in Venous blood;Deoxygeniertes Hämoglobin venös;equivalent;;
+METHBV;METHB;;;2617-9;Methemoglobin/Hemoglobin.total in Venous blood;Methämoglobin venös;equivalent;;
+NAV;NA;;;39791-9;Sodium [Moles/volume] in Venous blood;Natrium venös;equivalent;;
+NAVABB;NA_BGA;;;39791-9;Sodium [Moles/volume] in Venous blood;Natrium venös;equivalent;;
+KV;K;;;39789-3;Potassium [Moles/volume] in Venous blood;Kalium venös;equivalent;;
+KVABB;K_BGA;;;39789-3;Potassium [Moles/volume] in Venous blood;Kalium venös;equivalent;;
+CAV;CAV;;;41645-3;Calcium.ionized [Moles/volume] in Venous blood;Calcium ionisiert /BV;equivalent;;
+CAIONV;CAION;;;41645-3;Calcium.ionized [Moles/volume] in Venous blood;Calcium ionisiert /BV;equivalent;;
+CAIONVABB;CAION_BGA;;;41645-3;Calcium.ionized [Moles/volume] in Venous blood;Calcium ionisiert /BV;equivalent;;
+CLV;CL_BGA;;;41649-5;Chloride [Moles/volume] in Venous blood;Chlorid venös;equivalent;;
+GLUV;GLUV;;;41652-9;Glucose [Mass/volume] in Venous blood;Glucose venös;equivalent;;
+GLUVABB;GLU_BGA;;;41652-9;Glucose [Mass/volume] in Venous blood;Glucose venös;equivalent;;
+LACV;LACV;;;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;equivalent;;
+LAKTVABB;LAKT_BGA;;;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;equivalent;;
+KREA;KREA;;;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
+KREATVABB;KREA_BGA;;;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
+BEV;BEV;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;
+BEBV;BEB;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;
+BEBVABB;BEB;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;
+BICV;BIC;;;19232-8;Bicarbonate [Moles/volume] standard in Venous blood;Bikarbonat Standard BV;equivalent;;
+HCO3V;HCO3V;;;19232-8;Bicarbonate [Moles/volume] standard in Venous blood;Bikarbonat Standard BV;equivalent;;
+AGAPV;AGAP;;;73578-7;Anion gap in Venous blood by Calculated.4Ions;Anionenlücke (4 Parameter) venös;equivalent;;
+P50V;P50;;;19216-1;Oxygen [Partial pressure] saturation adjusted to 0.5 in Venous blood;pO2-50 venös;equivalent;;
+O2KONZ;O2KONZ;;;60841-4;Oxygen content in Venous blood by calculation;tO2 venös;equivalent;;
+PHTV;PHT;;;49701-6;pH of Blood adjusted to patient's actual temperature;pH temperaturkorrigiert /Blut;wider;[pH];kein LOINC für venöses Blut, Material geht verloren
+PCO2TV;PCO2T;;;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;pCO2 temperaturkorrigiert /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
+PO2TV;PO2T;;;19254-2;Oxygen [Partial pressure] adjusted to patient's actual temperature in Blood;pO2 temperaturkorrigiert /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
+FIO2;FIO2;;;3150-0;Inhaled oxygen concentration;O2 Konzentration inhaliert;equivalent;;Messbedingung, kein Laborwert
+BEBA;BEB;;;1925-7;Base excess in Arterial blood by calculation;Base excess arteriell;equivalent;;
+BICA;BIC;;;19230-2;Bicarbonate [Moles/volume] standard in Arterial blood;Bikarbonat Standard BA;equivalent;;
+PBICA;PBIC;;;1960-4;Bicarbonate [Moles/volume] in Arterial blood;Bikarbonat arteriell;equivalent;;
+CAIONA;CAION;;;34581-9;Calcium.ionized [Moles/volume] in Arterial blood;Calcium ionisiert arteriell;equivalent;;
+COHBA;COHB;;;2030-5;Carboxyhemoglobin/Hemoglobin.total in Arterial blood;Carboxyhämoglobin arteriell;equivalent;;
+HHBA;HHB;;;19225-2;Deoxyhemoglobin/Hemoglobin.total in Arterial blood;Deoxygeniertes Hämoglobin arteriell;equivalent;;
+KA;K;;;32713-0;Potassium [Moles/volume] in Arterial blood;Kalium arteriell;equivalent;;
+METHBA;METHB;;;2615-3;Methemoglobin/Hemoglobin.total in Arterial blood;Methämoglobin arteriell;equivalent;;
+NAA;NA;;;32717-1;Sodium [Moles/volume] in Arterial blood;Natrium arteriell;equivalent;;
+P50A;P50;;;19214-6;Oxygen [Partial pressure] saturation adjusted to 0.5 in Arterial blood;pO2-50 arteriell;equivalent;;
+PCO2TA;PCO2T;;;32771-8;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Arterial blood;pCO2 temperaturkorrigiert arteriell;equivalent;;
+PHTA;PHT;;;33254-4;pH of Arterial blood adjusted to patient's actual temperature;pH temperaturkorrigiert arteriell;equivalent;[pH];
+PO2TA;PO2T;;;19255-9;Oxygen [Partial pressure] adjusted to patient's actual temperature in Arterial blood;pO2 temperaturkorrigiert arteriell;equivalent;;
+PO2AA;PO2AA;;;19991-9;Alveolar-arterial oxygen Partial pressure difference;Alveolo-arterielle Differenz für O2;equivalent;;LOINC ohne Materialangabe, Differenz alveolär-arteriell
+AGAPA;AGAP;;;73581-1;Anion gap in Arterial blood by Calculated.4Ions;Anionenlücke (4 Parameter) art.;equivalent;;
+AGAPK;AGAP;;;73580-3;Anion gap in Capillary blood by Calculated.4Ions;Anionenlücke (4 Parameter) Kapillarblut;equivalent;;
+BEBK;BEB;;;1926-5;Base excess in Capillary blood by calculation;Base excess Kapillarblut;equivalent;;
+BICK;BIC;;;19231-0;Bicarbonate [Moles/volume] standard in Capillary blood;Bicarbonat Standard Kapillarblut;equivalent;;
+CAIONK;CAION;;;41644-6;Calcium.ionized [Moles/volume] in Capillary blood;Calcium ionisiert Kapillarblut;equivalent;;
+KK;K;;;39790-1;Potassium [Moles/volume] in Capillary blood;Kalium Kapillarblut;equivalent;;
+METHBK;METHB;;;2616-1;Methemoglobin/Hemoglobin.total in Capillary blood;Methämoglobin kapillär;equivalent;;
+NAK;NA;;;39792-7;Sodium [Moles/volume] in Capillary blood;Natrium Kapillarblut;equivalent;;
+PBICK;PBIC;;;1961-2;Bicarbonate [Moles/volume] in Capillary blood;Bikarbonat Kapillarblut;equivalent;;
+HHBK;KVER;;;19226-0;Deoxyhemoglobin/Hemoglobin.total in Capillary blood;Deoxygeniertes Hämoglobin kapillär;equivalent;;
+RBILU;RBILU;;;20505-4;Bilirubin.total [Mass/volume] in Urine by Test strip;Bilirubin /Urin Teststreifen;equivalent;;
+RERYU;RERYU;;;20409-9;Erythrocytes [#/volume] in Urine by Test strip;Erythrozyten /Urin Teststreifen;equivalent;;
+RGLUU;RGLUU;;;5792-7;Glucose [Mass/volume] in Urine by Test strip;Glucose /Urin Teststreifen;equivalent;;semiquantitativ
+RKETU;RKETU;;;5797-6;Ketones [Mass/volume] in Urine by Test strip;Keton /Urin Teststreifen;equivalent;;
+RLEUU;RLEUU;;;20408-1;Leukocytes [#/volume] in Urine by Test strip;Leukozyten /Urin Teststreifen;equivalent;;
+RNITU;RNITU;;;5802-4;Nitrite [Presence] in Urine by Test strip;Nitrit /Urin qual. Teststreifen;equivalent;;qualitativ
+RPHU;RPHU;;;5803-2;pH of Urine by Test strip;pH /Urin Teststreifen;equivalent;[pH];
+RPROTU;RPROTU;;;5804-0;Protein [Mass/volume] in Urine by Test strip;Totalprotein /Urin Teststreifen;equivalent;;
+RSGU;RSGU;;;5811-5;Specific gravity of Urine by Test strip;Spezifisches Gewicht /Urin Teststreifen;equivalent;;semiquantitativ
+RUBILU;RUBILU;;;20405-7;Urobilinogen [Mass/volume] in Urine by Test strip;Urobilinogen /Urin Teststreifen;equivalent;;
+ACTKA;ACTK;;;;;;unmatched;;ACT (Kaolin) im Vollblut: in der Goldliste nur für plättchenarmes Plasma (48344-6), kein passender Code
+O2HBA;O2HBA;;;;;;unmatched;;Analysecode deutet auf arteriell, Bezeichnung sagt venös, nicht eindeutig, daher nicht zugeordnet
+BGREM;BGREM;;;;;;unmatched;;Freitext-Bemerkung ohne passenden Ergebniscode

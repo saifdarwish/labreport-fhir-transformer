@@ -87,9 +87,18 @@ Ohne Argumente gestartet öffnet sich die Oberfläche:
 java -jar labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar
 ```
 
-Einen Befund öffnen (oder in das Fenster ziehen). Die Oberfläche zeigt nebeneinander den
-Quellbefund, das erzeugte FHIR-Bundle sowie das Transformations-Protokoll und das
-Ergebnis der Validierung. Bundle und ein HTML-Bericht lassen sich speichern. Für die
+Einen Befund öffnen (Strg+O) oder in das Fenster ziehen. Oben zeigen drei Kennzeichen,
+wie viele Ergebnisse gefunden wurden, wie vollständig die Übertragung war und ob das
+Bundle gültig ist. Die Reiter enthalten:
+
+- **Ergebnisse:** Tabelle der Werte; darunter alle Details zum gewählten Ergebnis
+  (Codes, Einheit, Messzeitpunkt, Abweichungen bei der Übertragung, Meldungen des Validators)
+- **Protokoll:** jede Angabe mit Status (vollständig, mit Verlust, nicht abgebildet, verworfen),
+  auf Wunsch nur die Abweichungen
+- **Validierung:** Meldungen des HL7-Validators (F5), gleiche Meldungen zusammengefasst
+- **FHIR-Bundle (JSON)** und **Befund (XML)** mit Hervorhebung und Zeilennummern
+
+Bundle (Strg+S) und HTML-Bericht (Strg+Umschalt+S) lassen sich speichern. Für die
 Validierung wird beim ersten Mal nach dem Pfad zu `validator_cli.jar` gefragt.
 
 ### Kommandozeile

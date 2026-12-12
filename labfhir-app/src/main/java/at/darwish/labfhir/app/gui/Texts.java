@@ -59,6 +59,7 @@ final class Texts {
         }
         return switch (item) {
             case "identifier" -> "Kennung";
+            case "name" -> "Name";
             case "organization" -> "Organisation";
             case "type" -> "Art";
             case "collection" -> "Abnahme";
