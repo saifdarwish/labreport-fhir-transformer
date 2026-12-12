@@ -31,8 +31,13 @@ import java.util.List;
  *
  * <p>The format is vendor-specific and configured per laboratory; this adapter
  * covers the configuration of one installation only. The root element is
- * {@code report_order}; results are {@code element} nodes below
- * {@code lab_department_list}.</p>
+ * {@code report_order}. Two layouts occur:</p>
+ * <ul>
+ *   <li>nested: results are {@code element} nodes below {@code lab_department_list},
+ *       grouped by department, report group and subgroup;</li>
+ *   <li>flat: results are {@code item} nodes below {@code report_element_list} with
+ *       {@code _type = RESULT}; groups are marked by preceding header items.</li>
+ * </ul>
  */
 public class LxAdapter implements SourceAdapter {
 
@@ -65,7 +70,8 @@ public class LxAdapter implements SourceAdapter {
 
         List<Specimen> specimens = readSpecimens(root);
         String singleSpecimenId = specimens.size() == 1 ? specimens.getFirst().identifier() : null;
-        List<LabResult> results = readResults(root, singleSpecimenId);
+        List<String> skipped = new ArrayList<>();
+        List<LabResult> results = readResults(root, singleSpecimenId, skipped);
 
         // Released by the laboratory only if a validation time is present anywhere;
         // point-of-care results are measured but not validated.
@@ -84,7 +90,7 @@ public class LxAdapter implements SourceAdapter {
                 readOrganization(Xml.child(root, "provider"), "provider_code", "name_report", "address"),
                 specimens,
                 results,
-                notes(root));
+                notes(root, skipped));
     }
 
     private static List<Identifier> readIdentifiers(Element root) {
@@ -133,7 +139,11 @@ public class LxAdapter implements SourceAdapter {
         if (list == null) {
             return specimens;
         }
-        for (Element c : Xml.descendants(list, "container")) {
+        List<Element> containers = Xml.children(list, "container");
+        if (containers.isEmpty()) {
+            containers = Xml.children(list, "item");
+        }
+        for (Element c : containers) {
             specimens.add(new Specimen(
                     Xml.text(c, "barcode"),
                     Xml.text(c, "spectype", "code"),
@@ -143,43 +153,81 @@ public class LxAdapter implements SourceAdapter {
         return specimens;
     }
 
-    private static List<LabResult> readResults(Element root, String specimenId) {
+    private static List<LabResult> readResults(Element root, String specimenId, List<String> skipped) {
         List<LabResult> results = new ArrayList<>();
-        Element departments = Xml.child(root, "lab_department_list");
-        if (departments == null) {
+        Element nested = Xml.child(root, "lab_department_list");
+        if (nested != null) {
+            for (Element e : Xml.descendants(nested, "element")) {
+                Element group = Xml.ancestor(e, "report_group");
+                addResult(results, skipped, e, Xml.text(group, "report_group_code"),
+                        firstNonNull(Xml.text(group, "header_text", "text"), Xml.text(group, "label")), specimenId);
+            }
             return results;
         }
-        for (Element e : Xml.descendants(departments, "element")) {
-            Element group = Xml.ancestor(e, "report_group");
-            List<String> comments = new ArrayList<>();
-            String comment = Xml.text(e, "comment", "text");
-            if (comment != null) {
-                comments.add(comment);
+        Element flat = Xml.child(root, "report_element_list");
+        if (flat != null) {
+            String groupCode = null;
+            String groupName = null;
+            for (Element item : Xml.children(flat, "item")) {
+                String type = Xml.text(item, "_type");
+                if ("REPORT_GROUP_HEADER".equals(type)) {
+                    groupCode = Xml.text(item, "report_group_code");
+                    groupName = firstNonNull(Xml.text(item, "text"), Xml.text(item, "label"));
+                } else if ("RESULT".equals(type)) {
+                    addResult(results, skipped, item, groupCode, groupName, specimenId);
+                }
             }
-            String unit = firstNonNull(Xml.text(e, "unit_code"), Xml.text(e, "unit"));
-            boolean textual = "T".equals(Xml.text(e, "result_type"));
-
-            ResultValue value = ResultValueParser.parse(
-                    Xml.text(e, "result", "text"), Xml.text(e, "result_numeric"), unit, textual, comments);
-
-            results.add(new LabResult(
-                    Xml.text(e, "test", "test_code"),
-                    Xml.text(e, "analysis_code"),
-                    Xml.text(e, "analysis_properties", "MOLIS_INTERNE_NUMMER"),
-                    Xml.text(e, "test_report", "report_name_text"),
-                    Xml.text(group, "report_group_code"),
-                    firstNonNull(Xml.text(group, "header_text", "text"), Xml.text(group, "label")),
-                    value,
-                    referenceRange(e, unit),
-                    interpretation(Xml.text(e, "limit_indicator")),
-                    resultStatus(Xml.text(e, "status")),
-                    SourceTimes.compact(Xml.text(e, "measure_datetime")),
-                    SourceTimes.compact(Xml.text(e, "result_datetime")),
-                    specimenId,
-                    comments,
-                    accredited(Xml.text(e, "accreditation_marker"))));
         }
         return results;
+    }
+
+    /** Test codes that carry administrative data instead of a result. */
+    private static final java.util.Set<String> ADMINISTRATIVE_CODES = java.util.Set.of("POCT_USER");
+
+    private static void addResult(List<LabResult> results, List<String> skipped, Element e,
+                                  String groupCode, String groupName, String specimenId) {
+        String testCode = Xml.text(e, "test", "test_code");
+        if (testCode != null && ADMINISTRATIVE_CODES.contains(testCode)) {
+            skipped.add(testCode);
+            return;
+        }
+        List<String> comments = new ArrayList<>();
+        String comment = Xml.text(e, "comment", "text");
+        if (comment != null) {
+            comments.add(comment);
+        }
+        String unit = firstNonNull(Xml.text(e, "unit_code"), Xml.text(e, "unit"));
+        boolean textual = "T".equals(Xml.text(e, "result_type"));
+
+        ResultValue value = ResultValueParser.parse(
+                reportedValue(e), Xml.text(e, "result_numeric"), unit, textual, comments);
+
+        results.add(new LabResult(
+                testCode,
+                Xml.text(e, "analysis_code"),
+                Xml.text(e, "analysis_properties", "MOLIS_INTERNE_NUMMER"),
+                Xml.text(e, "test_report", "report_name_text"),
+                groupCode,
+                groupName,
+                value,
+                referenceRange(e, unit),
+                interpretation(Xml.text(e, "limit_indicator")),
+                resultStatus(Xml.text(e, "status")),
+                SourceTimes.compact(Xml.text(e, "measure_datetime")),
+                SourceTimes.compact(Xml.text(e, "result_datetime")),
+                specimenId,
+                comments,
+                accredited(Xml.text(e, "accreditation_marker"))));
+    }
+
+    /** The printed value: {@code result/text} in the nested layout, {@code result} itself in the flat one. */
+    private static String reportedValue(Element e) {
+        String nested = Xml.text(e, "result", "text");
+        if (nested != null) {
+            return nested;
+        }
+        Element result = Xml.child(e, "result");
+        return result != null && Xml.children(result, "text").isEmpty() ? Xml.text(e, "result") : null;
     }
 
     private static ReferenceRange referenceRange(Element e, String unit) {
@@ -262,8 +310,11 @@ public class LxAdapter implements SourceAdapter {
         };
     }
 
-    private static List<String> notes(Element root) {
+    private static List<String> notes(Element root, List<String> skipped) {
         List<String> notes = new ArrayList<>();
+        for (String code : skipped) {
+            notes.add("Administrativer Eintrag nicht als Ergebnis uebernommen: " + code);
+        }
         String disclaimer = Xml.text(root, "disclaimer");
         if (disclaimer != null) {
             notes.add(disclaimer);

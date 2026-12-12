@@ -304,7 +304,7 @@ public final class BundleBuilder {
             o.addCategory(new CodeableConcept(new Coding(EuLab.OBSERVATION_CATEGORY, "laboratory", "Laboratory")));
 
             String material = material(r, specimens);
-            Optional<CodeMapper.Mapping> mapping = codes.lookup(r.localCode(), material);
+            Optional<CodeMapper.Mapping> mapping = codes.lookup(r.localVariantCode(), r.localCode(), material);
             o.setCode(code(r, scope, mapping));
             if (mapping.isPresent() && VITAL_SIGN_CODES.contains(mapping.get().loinc())) {
                 // FHIR core applies the vital signs profile to these LOINC codes automatically
@@ -348,9 +348,10 @@ public final class BundleBuilder {
             CodeableConcept cc = new CodeableConcept().setText(r.displayName());
             if (mapping.isPresent() && mapping.get().loinc() != null) {
                 var m = mapping.get();
-                cc.addCoding(new Coding(EuLab.LOINC, m.loinc(), CodeMapper.display(m, true)));
-                Outcome out = m.equivalence() == Equivalence.EQUIVALENT ? Outcome.MAPPED : Outcome.LOSSY;
-                log.add(scope, "code", out, m.loinc() + (m.comment().isEmpty() ? "" : " (" + m.comment() + ")"));
+                cc.addCoding(new Coding(m.system(), m.loinc(), CodeMapper.display(m, true)));
+                Outcome out = m.equivalence() == Equivalence.EQUIVALENT && m.isLoinc() ? Outcome.MAPPED : Outcome.LOSSY;
+                String target = m.isLoinc() ? m.loinc() : m.loinc() + " (ELGA-Ergaenzung, kein LOINC)";
+                log.add(scope, "code", out, target + (m.comment().isEmpty() ? "" : " (" + m.comment() + ")"));
             } else {
                 String why = mapping.map(CodeMapper.Mapping::comment).filter(c -> !c.isEmpty())
                         .orElse("kein LOINC-Mapping vorhanden");

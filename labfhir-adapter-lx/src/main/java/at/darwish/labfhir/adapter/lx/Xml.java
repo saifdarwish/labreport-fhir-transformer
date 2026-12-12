@@ -87,6 +87,20 @@ final class Xml {
         return sb.toString().replaceAll("\\s+", " ");
     }
 
+    /** Direct child elements with the given name, in document order. */
+    static List<Element> children(Element parent, String name) {
+        List<Element> result = new ArrayList<>();
+        if (parent == null) {
+            return result;
+        }
+        for (Node n = parent.getFirstChild(); n != null; n = n.getNextSibling()) {
+            if (n instanceof Element e && name.equals(e.getTagName())) {
+                result.add(e);
+            }
+        }
+        return result;
+    }
+
     /** All descendant elements with the given name, in document order. */
     static List<Element> descendants(Element root, String name) {
         NodeList list = root.getElementsByTagName(name);
