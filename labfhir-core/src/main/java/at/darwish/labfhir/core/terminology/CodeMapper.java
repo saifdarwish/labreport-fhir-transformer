@@ -18,12 +18,13 @@ public final class CodeMapper {
      * Result of a lookup.
      *
      * @param loinc       LOINC code, {@code null} if unmatched
-     * @param display     LOINC display name, {@code null} if unmatched
+     * @param display     LOINC display name (English), {@code null} if unmatched
+     * @param displayDe   German LOINC display (Austrian variant if available), may be {@code null}
      * @param equivalence how well the code represents the local concept
      * @param defaultUcum unit to use when the source has none, may be {@code null}
      * @param comment     explanation, may be empty
      */
-    public record Mapping(String loinc, String display, Equivalence equivalence,
+    public record Mapping(String loinc, String display, String displayDe, Equivalence equivalence,
                           String defaultUcum, String comment) {
     }
 
@@ -35,6 +36,7 @@ public final class CodeMapper {
             Mapping m = new Mapping(
                     loinc.isEmpty() ? null : loinc,
                     emptyToNull(row.get("loinc_display")),
+                    emptyToNull(row.get("loinc_display_de")),
                     Equivalence.parse(row.get("equivalence")),
                     emptyToNull(row.get("default_ucum")),
                     row.getOrDefault("comment", ""));
@@ -45,6 +47,11 @@ public final class CodeMapper {
     /** Loads a table from the classpath. */
     public static CodeMapper fromResource(String path) {
         return new CodeMapper(CsvTable.resource(path), path);
+    }
+
+    /** Display in the requested language: German if requested and available, otherwise English. */
+    public static String display(Mapping m, boolean german) {
+        return german && m.displayDe() != null ? m.displayDe() : m.display();
     }
 
     /**

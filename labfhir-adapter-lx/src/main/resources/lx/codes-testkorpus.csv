@@ -1,19 +1,20 @@
 # Lokaler Testcode und Material -> LOINC (Version 2.83, geprueft gegen tx.fhir.org)
 # Enthaelt nur die Codes des synthetischen Testbefunds.
 # default_ucum: Einheit, wenn die Quelle keine liefert (z. B. pH)
+# loinc_display_de: deutsche Anzeige aus LOINC (oesterreichische Variante de-AT, sonst de-DE)
 # equivalence: equivalent | wider | unmatched
-local_code;material;loinc;loinc_display;equivalence;default_ucum;comment
-PH_BGA;VEN;2746-6;pH of Venous blood;equivalent;[pH];
-PCO2;VEN;2021-4;Carbon dioxide [Partial pressure] in Venous blood;equivalent;;
-PO2;VEN;2705-2;Oxygen [Partial pressure] in Venous blood;equivalent;;
-THB;VEN;30350-3;Hemoglobin [Mass/volume] in Venous blood;equivalent;;
-HCT_BGA;VEN;41654-5;Hematocrit [Volume Fraction] of Venous blood by calculation;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geraets ist in der Quelle nicht angegeben
-LAKT_BGA;VEN;2519-7;Lactate [Moles/volume] in Venous blood;equivalent;;
-O2K;VEN;60841-4;Oxygen content in Venous blood by calculation;equivalent;;
-COHB;VEN;2032-1;Carboxyhemoglobin/Hemoglobin.total in Venous blood;equivalent;;
-PCO2T;VEN;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;wider;;kein LOINC fuer venoeses Blut, Material geht verloren
-PHT;VEN;49701-6;pH of Blood adjusted to patient's actual temperature;wider;[pH];kein LOINC fuer venoeses Blut, Material geht verloren
-KREA_BGA;VEN;38483-4;Creatinine [Mass/volume] in Blood;wider;;Goldliste fuehrt fuer venoeses Blut nur einen hauseigenen Code
-TEMP;;8310-5;Body temperature;equivalent;;Messbedingung, kein Laborwert
-FO2;;3150-0;Inhaled oxygen concentration;equivalent;;Messbedingung, kein Laborwert
-BBEM;;;;unmatched;;Freitext-Bemerkung ohne passenden Ergebniscode
+local_code;material;loinc;loinc_display;loinc_display_de;equivalence;default_ucum;comment
+PH_BGA;VEN;2746-6;pH of Venous blood;pH venös;equivalent;[pH];
+PCO2;VEN;2021-4;Carbon dioxide [Partial pressure] in Venous blood;pCO2 venös;equivalent;;
+PO2;VEN;2705-2;Oxygen [Partial pressure] in Venous blood;pO2 venös;equivalent;;
+THB;VEN;30350-3;Hemoglobin [Mass/volume] in Venous blood;Totales Hämoglobin venös;equivalent;;
+HCT_BGA;VEN;41654-5;Hematocrit [Volume Fraction] of Venous blood by calculation;Hämatokrit venös;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geraets ist in der Quelle nicht angegeben
+LAKT_BGA;VEN;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;equivalent;;
+O2K;VEN;60841-4;Oxygen content in Venous blood by calculation;tO2 venös;equivalent;;
+COHB;VEN;2032-1;Carboxyhemoglobin/Hemoglobin.total in Venous blood;Carboxyhämoglobin venös;equivalent;;
+PCO2T;VEN;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;pCO2 temperaturkorrigiert /Blut;wider;;kein LOINC fuer venoeses Blut, Material geht verloren
+PHT;VEN;49701-6;pH of Blood adjusted to patient's actual temperature;pH temperaturkorrigiert /Blut;wider;[pH];kein LOINC fuer venoeses Blut, Material geht verloren
+KREA_BGA;VEN;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;Goldliste fuehrt fuer venoeses Blut nur einen hauseigenen Code
+TEMP;;8310-5;Body temperature;Körpertemperatur;equivalent;;Messbedingung, kein Laborwert
+FO2;;3150-0;Inhaled oxygen concentration;O2 Konzentration inhaliert;equivalent;;Messbedingung, kein Laborwert
+BBEM;;;;;unmatched;;Freitext-Bemerkung ohne passenden Ergebniscode

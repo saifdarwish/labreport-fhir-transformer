@@ -32,6 +32,10 @@ public final class EuLab {
     public static final String LAB_STUDIES_CODE = "26436-6";
     public static final String LAB_STUDIES_DISPLAY = "Laboratory studies (set)";
 
+    /** German LOINC displays (Austrian variant where available), used for documents in German. */
+    public static final String LAB_REPORT_DISPLAY_DE = "Laborbefund";
+    public static final String LAB_STUDIES_DISPLAY_DE = "Laboruntersuchungen";
+
     private EuLab() {
     }
 }

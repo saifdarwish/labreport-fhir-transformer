@@ -1,4 +1,5 @@
 # Stichwort im Namen der Befundgruppe -> LOINC-Sektionscode (geprueft gegen tx.fhir.org)
-keyword;loinc;display
-Blutgas;18767-4;Blood gas studies (set)
-Chemie;18719-5;Chemistry studies (set)
+# display_de: deutsche Anzeige aus LOINC (de-AT, sonst de-DE)
+keyword;loinc;display;display_de
+Blutgas;18767-4;Blood gas studies (set);Blutgasanalyse
+Chemie;18719-5;Chemistry studies (set);Klinische Chemie

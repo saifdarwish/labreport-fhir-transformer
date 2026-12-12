@@ -110,6 +110,20 @@ class LxToFhirTest {
     }
 
     @Test
+    void writesDocumentInAustrianGermanWithGermanLoincDisplays() {
+        assertThat(output.bundle().getLanguage()).isEqualTo("de-AT");
+        assertThat(output.bundle().getEntry()).allSatisfy(e -> assertThat(e.getResource().getLanguage()).isEqualTo("de-AT"));
+        assertThat(observation("2746-6").getCode().getCodingFirstRep().getDisplay()).isEqualTo("pH venös");
+        assertThat(resources(Composition.class).getFirst().getType().getCodingFirstRep().getDisplay()).isEqualTo("Laborbefund");
+    }
+
+    @Test
+    void everyResourceHasNarrative() {
+        assertThat(output.bundle().getEntry()).allSatisfy(e ->
+                assertThat(((org.hl7.fhir.r4.model.DomainResource) e.getResource()).hasText()).isTrue());
+    }
+
+    @Test
     void marksBodyTemperatureAsVitalSign() {
         assertThat(observation("8310-5").getCategory())
                 .extracting(c -> c.getCodingFirstRep().getCode()).contains("vital-signs");

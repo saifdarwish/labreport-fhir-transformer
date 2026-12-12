@@ -25,6 +25,7 @@ import org.hl7.fhir.r4.model.Composition;
 import org.hl7.fhir.r4.model.DateTimeType;
 import org.hl7.fhir.r4.model.DateType;
 import org.hl7.fhir.r4.model.DiagnosticReport;
+import org.hl7.fhir.r4.model.DomainResource;
 import org.hl7.fhir.r4.model.Enumerations;
 import org.hl7.fhir.r4.model.HumanName;
 import org.hl7.fhir.r4.model.InstantType;
@@ -75,6 +76,9 @@ public final class BundleBuilder {
     /** LOINC codes covered by the vital signs profiles of FHIR R4 that can occur in lab reports. */
     private static final java.util.Set<String> VITAL_SIGN_CODES = java.util.Set.of(
             "8310-5", "8867-4", "9279-1", "2708-6", "59408-5", "29463-7", "8302-2", "39156-5", "85354-9");
+
+    /** Language of generated documents; the reports are written in Austrian German. */
+    public static final String DOCUMENT_LANGUAGE = "de-AT";
 
     private final CodeMapper codes;
     private final UnitMapper units;
@@ -136,6 +140,7 @@ public final class BundleBuilder {
             link(composition, diagnosticReport);
 
             bundle.getMeta().addProfile(EuLab.BUNDLE);
+            bundle.setLanguage(DOCUMENT_LANGUAGE);
             bundle.setType(Bundle.BundleType.DOCUMENT);
             bundle.setIdentifier(new org.hl7.fhir.r4.model.Identifier()
                     .setSystem(ns + "document").setValue(uuid("bundle").toString()));
@@ -186,6 +191,8 @@ public final class BundleBuilder {
                 LocalDate b = src.birthDate();
                 p.setBirthDateElement(new DateType(b.getYear(), b.getMonthValue() - 1, b.getDayOfMonth()));
             }
+            text(p, "Patient: " + Objects.toString(src.givenName(), "") + " " + Objects.toString(src.familyName(), ""),
+                    src.birthDate() != null ? "Geburtsdatum: " + src.birthDate() : null);
             return p;
         }
 
@@ -198,6 +205,7 @@ public final class BundleBuilder {
             if (src == null) {
                 o.setName("unbekannt");
                 log.add(role, "organization", Outcome.UNMAPPED, "keine Angaben in der Quelle");
+                text(o, "Organisation ohne Angaben in der Quelle");
                 return o;
             }
             if (src.code() != null) {
@@ -212,6 +220,8 @@ public final class BundleBuilder {
                 a.setPostalCode(src.postalCode()).setCity(src.city()).setCountry(src.country());
             }
             log.add(role, "organization", Outcome.MAPPED, src.name());
+            text(o, src.name(), src.street() != null ? src.street() + ", " + Objects.toString(src.postalCode(), "")
+                    + " " + Objects.toString(src.city(), "") : null);
             return o;
         }
 
@@ -245,6 +255,9 @@ public final class BundleBuilder {
                 } else {
                     log.add("specimen", "collection", Outcome.UNMAPPED, "keine Abnahmezeit in der Quelle");
                 }
+                text(sp, "Probe: " + Objects.toString(s.localTypeText(), s.localType()),
+                        s.identifier() != null ? "Kennung: " + s.identifier() : null,
+                        s.collectedAt() != null ? "Abnahme: " + s.collectedAt().toLocalDateTime() : null);
                 result.put(s.identifier() != null ? s.identifier() : "specimen-" + i, sp);
             }
             return result;
@@ -260,12 +273,13 @@ public final class BundleBuilder {
             report.identifiers().forEach(id -> sr.addIdentifier().setSystem(id.system()).setValue(id.value()));
             sr.setStatus(ServiceRequest.ServiceRequestStatus.COMPLETED);
             sr.setIntent(ServiceRequest.ServiceRequestIntent.ORDER);
-            sr.setCode(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_STUDIES_CODE, EuLab.LAB_STUDIES_DISPLAY)));
+            sr.setCode(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_STUDIES_CODE, EuLab.LAB_STUDIES_DISPLAY_DE)));
             sr.setSubject(ref(patient));
             sr.setRequester(ref(requester));
             specimens.forEach(s -> sr.addSpecimen(ref(s)));
             log.add("order", "requested-tests", Outcome.LOSSY,
                     "einzelne Anforderungen nicht in der Quelle, nur allgemeiner Auftrag");
+            text(sr, "Laborauftrag" + (report.identifiers().isEmpty() ? "" : " " + report.identifiers().getFirst().value()));
             return sr;
         }
 
@@ -324,6 +338,9 @@ public final class BundleBuilder {
                 o.addNote(new Annotation().setText("Nicht akkreditiertes Verfahren"));
                 log.add(scope, "accreditation", Outcome.LOSSY, "kein eigenes Element in FHIR, nur als Hinweistext");
             }
+            text(o, Objects.toString(r.displayName(), scope) + ": " + displayValue(o),
+                    o.hasReferenceRange() && o.getReferenceRangeFirstRep().hasText()
+                            ? "Referenzbereich: " + o.getReferenceRangeFirstRep().getText() : null);
             return Optional.of(o);
         }
 
@@ -331,7 +348,7 @@ public final class BundleBuilder {
             CodeableConcept cc = new CodeableConcept().setText(r.displayName());
             if (mapping.isPresent() && mapping.get().loinc() != null) {
                 var m = mapping.get();
-                cc.addCoding(new Coding(EuLab.LOINC, m.loinc(), m.display()));
+                cc.addCoding(new Coding(EuLab.LOINC, m.loinc(), CodeMapper.display(m, true)));
                 Outcome out = m.equivalence() == Equivalence.EQUIVALENT ? Outcome.MAPPED : Outcome.LOSSY;
                 log.add(scope, "code", out, m.loinc() + (m.comment().isEmpty() ? "" : " (" + m.comment() + ")"));
             } else {
@@ -484,8 +501,8 @@ public final class BundleBuilder {
             report.identifiers().forEach(id -> dr.addIdentifier().setSystem(id.system()).setValue(id.value()));
             dr.addBasedOn(ref(request));
             dr.setStatus(reportStatus(report.status()));
-            dr.addCategory(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_STUDIES_CODE, EuLab.LAB_STUDIES_DISPLAY)));
-            dr.setCode(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_REPORT_CODE, EuLab.LAB_REPORT_DISPLAY)));
+            dr.addCategory(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_STUDIES_CODE, EuLab.LAB_STUDIES_DISPLAY_DE)));
+            dr.setCode(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_REPORT_CODE, EuLab.LAB_REPORT_DISPLAY_DE)));
             dr.setSubject(ref(patient));
             effective(observations).ifPresent(t -> dr.setEffective(dateTime(t)));
             if (report.issuedAt() != null) {
@@ -494,6 +511,8 @@ public final class BundleBuilder {
             dr.addPerformer(ref(laboratory));
             specimens.forEach(s -> dr.addSpecimen(ref(s)));
             observations.forEach(ob -> dr.addResult(ref(ob)));
+            text(dr, "Laborbefund mit " + observations.size() + " Ergebnissen",
+                    report.issuedAt() != null ? "Erstellt: " + report.issuedAt().toLocalDateTime() : null);
             return dr;
         }
 
@@ -512,8 +531,8 @@ public final class BundleBuilder {
             }
             c.setStatus(report.status() == ReportStatus.FINAL
                     ? Composition.CompositionStatus.FINAL : Composition.CompositionStatus.PRELIMINARY);
-            c.setType(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_REPORT_CODE, EuLab.LAB_REPORT_DISPLAY)));
-            c.addCategory(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_STUDIES_CODE, EuLab.LAB_STUDIES_DISPLAY)));
+            c.setType(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_REPORT_CODE, EuLab.LAB_REPORT_DISPLAY_DE)));
+            c.addCategory(new CodeableConcept(new Coding(EuLab.LOINC, EuLab.LAB_STUDIES_CODE, EuLab.LAB_STUDIES_DISPLAY_DE)));
             c.setSubject(ref(patient));
             OffsetDateTime date = report.issuedAt() != null ? report.issuedAt() : OffsetDateTime.now(ZoneId.of("UTC"));
             c.setDateElement(dateTime(date));
@@ -530,11 +549,13 @@ public final class BundleBuilder {
                 String name = groupNames.get(entry.getKey());
                 SectionMapper.Mapping code = sections.lookup(name);
                 var section = c.addSection();
-                section.setTitle(name != null ? name : code.display());
-                section.setCode(new CodeableConcept(new Coding(EuLab.LOINC, code.loinc(), code.display())));
+                section.setTitle(name != null ? name : code.displayDe());
+                section.setCode(new CodeableConcept(new Coding(EuLab.LOINC, code.loinc(), code.displayDe())));
                 section.setText(narrative(entry.getValue()));
                 entry.getValue().forEach(o -> section.addEntry(ref(o)));
             }
+            text(c, c.getTitle(), "Labor: " + Objects.toString(laboratory.getName(), ""),
+                    report.labValidated() ? "vom Labor freigegeben" : "gemessen, nicht vom Labor freigegeben");
             return c;
         }
 
@@ -546,6 +567,8 @@ public final class BundleBuilder {
         private Narrative narrative(List<Observation> observations) {
             XhtmlNode div = new XhtmlNode(org.hl7.fhir.utilities.xhtml.NodeType.Element, "div");
             div.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+            div.setAttribute("lang", DOCUMENT_LANGUAGE);
+            div.setAttribute("xml:lang", DOCUMENT_LANGUAGE);
             XhtmlNode table = div.table(null);
             XhtmlNode head = table.tr();
             head.th().tx("Untersuchung");
@@ -609,7 +632,25 @@ public final class BundleBuilder {
                     .findFirst().orElse(null);
         }
 
+        /** Sets a short generated narrative, one paragraph per line (best practice dom-6). */
+        private void text(DomainResource r, String... lines) {
+            XhtmlNode div = new XhtmlNode(org.hl7.fhir.utilities.xhtml.NodeType.Element, "div");
+            div.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+            div.setAttribute("lang", DOCUMENT_LANGUAGE);
+            div.setAttribute("xml:lang", DOCUMENT_LANGUAGE);
+            for (String line : lines) {
+                if (line != null && !line.isBlank()) {
+                    div.para().tx(line);
+                }
+            }
+            Narrative n = new Narrative();
+            n.setStatus(Narrative.NarrativeStatus.GENERATED);
+            n.setDiv(div);
+            r.setText(n);
+        }
+
         private void add(Resource r) {
+            r.setLanguage(DOCUMENT_LANGUAGE);
             bundle.addEntry().setFullUrl("urn:uuid:" + r.getIdElement().getIdPart()).setResource(r);
         }
 

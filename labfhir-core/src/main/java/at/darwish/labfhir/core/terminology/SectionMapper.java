@@ -11,11 +11,15 @@ import java.util.Map;
  */
 public final class SectionMapper {
 
-    /** @param loinc section code; @param display its display name */
-    public record Mapping(String loinc, String display) {
+    /**
+     * @param loinc     section code
+     * @param display   English display name
+     * @param displayDe German display name
+     */
+    public record Mapping(String loinc, String display, String displayDe) {
     }
 
-    public static final Mapping GENERIC = new Mapping("26436-6", "Laboratory studies (set)");
+    public static final Mapping GENERIC = new Mapping("26436-6", "Laboratory studies (set)", "Laboruntersuchungen");
 
     private static final String DEFAULT_TABLE = "/labfhir/sections.csv";
 
@@ -28,7 +32,7 @@ public final class SectionMapper {
         SectionMapper m = new SectionMapper();
         for (Map<String, String> row : CsvTable.read(CsvTable.resource(DEFAULT_TABLE), DEFAULT_TABLE)) {
             m.rules.add(Map.entry(row.get("keyword").toLowerCase(Locale.ROOT),
-                    new Mapping(row.get("loinc"), row.get("display"))));
+                    new Mapping(row.get("loinc"), row.get("display"), row.get("display_de"))));
         }
         return m;
     }
