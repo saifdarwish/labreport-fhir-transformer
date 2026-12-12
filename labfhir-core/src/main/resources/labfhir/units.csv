@@ -1,0 +1,17 @@
+# Lokale Einheit -> UCUM-Code (UCUM 2.2). Leere lokale Einheit steht fuer "ohne Einheit".
+# equivalence: equivalent | converted | unmatched
+local_unit;ucum;equivalence;comment
+mmHg;mm[Hg];equivalent;
+°C;Cel;equivalent;
+%;%;equivalent;
+g/dL;g/dL;equivalent;
+g/dl;g/dL;equivalent;
+mmol/L;mmol/L;equivalent;
+mmol/l;mmol/L;equivalent;
+mg/dL;mg/dL;equivalent;
+mg/dl;mg/dL;equivalent;
+mg/L;mg/L;equivalent;
+ng/dL;ng/dL;equivalent;
+s;s;equivalent;
+/µL;/uL;equivalent;
+Vol%;mL/dL;converted;Volumenprozent entspricht mL pro 100 mL, Zahlenwert unveraendert

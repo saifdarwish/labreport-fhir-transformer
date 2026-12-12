@@ -77,4 +77,46 @@ Voraussetzungen: Java 21 und Maven 3.9.
 mvn verify
 ```
 
-Weitere Hinweise zur Verwendung folgen mit den nächsten Entwicklungsschritten.
+Danach liegt das ausführbare Programm unter `labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar`.
+
+Einen Befund umwandeln:
+
+```
+java -jar labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar convert \
+    --source lx \
+    --in labfhir-app/src/test/resources/lx/lx_bga_venoes_synthetisch.xml \
+    --out bundle.json
+```
+
+Das Programm schreibt das FHIR-Bundle und gibt das Transformations-Protokoll aus:
+welche Angaben vollständig, mit Verlust oder gar nicht übertragen wurden.
+
+Mit Prüfung durch den offiziellen HL7-Validator (dieser muss separat heruntergeladen
+werden: `validator_cli.jar`, Version 7.0.5):
+
+```
+java -jar labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar convert \
+    --source lx --in <befund.xml> --out bundle.json \
+    --validator <pfad>/validator_cli.jar
+```
+
+Ohne weitere Angabe prüft der Validator nur die Struktur. Mit `--tx https://tx.fhir.org`
+werden zusätzlich die Codes gegen einen Terminologieserver geprüft.
+
+Die Tests enthalten eine Prüfung mit dem Validator, die nur läuft, wenn sein Pfad
+angegeben wird:
+
+```
+mvn verify -Dlabfhir.validator=<pfad>/validator_cli.jar
+```
+
+## Abbildungstabellen
+
+| Datei | Inhalt |
+|---|---|
+| `labfhir-adapter-lx/src/main/resources/lx/codes-testkorpus.csv` | lokale Testcodes und Material auf LOINC, mit Angabe der Äquivalenz |
+| `labfhir-core/src/main/resources/labfhir/units.csv` | lokale Einheiten auf UCUM |
+| `labfhir-core/src/main/resources/labfhir/specimen-types.csv` | lokale Materialcodes auf SNOMED CT |
+| `labfhir-core/src/main/resources/labfhir/sections.csv` | Befundgruppen auf LOINC-Sektionscodes |
+
+Das Repository enthält nur die Codes der Testbefunde.
