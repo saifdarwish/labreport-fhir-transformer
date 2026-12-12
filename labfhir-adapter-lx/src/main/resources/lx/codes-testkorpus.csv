@@ -10,13 +10,13 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;PCO2;VEN;;2021-4;Carbon dioxide [Partial pressure] in Venous blood;pCO2 venös;equivalent;;
 ;PO2;VEN;;2705-2;Oxygen [Partial pressure] in Venous blood;pO2 venös;equivalent;;
 ;THB;VEN;;30350-3;Hemoglobin [Mass/volume] in Venous blood;Totales Hämoglobin venös;equivalent;;
-;HCT_BGA;VEN;;41654-5;Hematocrit [Volume Fraction] of Venous blood by calculation;Hämatokrit venös;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geraets ist in der Quelle nicht angegeben
+;HCT_BGA;VEN;;41654-5;Hematocrit [Volume Fraction] of Venous blood by calculation;Hämatokrit venös;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geräts ist in der Quelle nicht angegeben
 ;LAKT_BGA;VEN;;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;equivalent;;
 ;O2K;VEN;;60841-4;Oxygen content in Venous blood by calculation;tO2 venös;equivalent;;
 ;COHB;VEN;;2032-1;Carboxyhemoglobin/Hemoglobin.total in Venous blood;Carboxyhämoglobin venös;equivalent;;
-;PCO2T;VEN;;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;pCO2 temperaturkorrigiert /Blut;wider;;kein LOINC fuer venoeses Blut, Material geht verloren
-;PHT;VEN;;49701-6;pH of Blood adjusted to patient's actual temperature;pH temperaturkorrigiert /Blut;wider;[pH];kein LOINC fuer venoeses Blut, Material geht verloren
-;KREA_BGA;VEN;;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;Goldliste fuehrt fuer venoeses Blut nur einen hauseigenen Code
+;PCO2T;VEN;;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;pCO2 temperaturkorrigiert /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
+;PHT;VEN;;49701-6;pH of Blood adjusted to patient's actual temperature;pH temperaturkorrigiert /Blut;wider;[pH];kein LOINC für venöses Blut, Material geht verloren
+;KREA_BGA;VEN;;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;Goldliste führt für venöses Blut nur einen hauseigenen Code
 BPHK;BPH;;;2745-8;pH of Capillary blood;pH Kapillarblut;equivalent;[pH];
 PCO2K;PCO2;;;2020-6;Carbon dioxide [Partial pressure] in Capillary blood;pCO2 Kapillarblut;equivalent;;
 PO2K;PO2;;;2704-5;Oxygen [Partial pressure] in Capillary blood;PO2 Kapillarblut;equivalent;;
@@ -27,7 +27,7 @@ O2HBK;O2HB;;;2715-1;Fractional oxyhemoglobin in Capillary blood;Oxygeniertes Hä
 CLK;CL;;;51590-8;Chloride [Moles/volume] in Capillary blood;Chlorid Kapillarblut;equivalent;;
 GLUK;GLU;;;32016-8;Glucose [Mass/volume] in Capillary blood;Glucose Kapillarblut;equivalent;;
 LAKTK;LAKT;;;19239-3;Lactate [Moles/volume] in Capillary blood;Laktat Blut Kapillarblut;equivalent;;
-GBILK;GBIL;;ELGA;V00453-3;Bilirubin Kap.;Bilirubin Kap.;equivalent;;kein LOINC vorhanden, nur Code der ELGA-Ergaenzung
+GBILK;GBIL;;ELGA;V00453-3;Bilirubin Kap.;Bilirubin Kap.;equivalent;;kein LOINC vorhanden, nur Code der ELGA-Ergänzung
 O2KK;O2K;;;64799-0;Oxygen content in Capillary blood by calculation;tO2 Kapillarblut;equivalent;;
 ;TEMP;;;8310-5;Body temperature;Körpertemperatur;equivalent;;Messbedingung, kein Laborwert
 ;FO2;;;3150-0;Inhaled oxygen concentration;O2 Konzentration inhaliert;equivalent;;Messbedingung, kein Laborwert

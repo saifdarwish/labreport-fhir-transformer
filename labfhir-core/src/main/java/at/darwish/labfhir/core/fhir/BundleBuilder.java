@@ -245,7 +245,7 @@ public final class BundleBuilder {
                     type.addCoding(new Coding(EuLab.SNOMED, mapped.get().snomed(), mapped.get().display()));
                     log.add("specimen", "type", Outcome.MAPPED, s.localType() + " -> " + mapped.get().snomed());
                 } else {
-                    log.add("specimen", "type", Outcome.UNMAPPED, "kein SNOMED-Code fuer " + s.localType());
+                    log.add("specimen", "type", Outcome.UNMAPPED, "kein SNOMED-Code für " + s.localType());
                 }
                 type.addCoding(new Coding(ns + "specimen-type", s.localType(), s.localTypeText()));
                 sp.setType(type);
@@ -322,7 +322,7 @@ public final class BundleBuilder {
                 o.setIssued(Date.from(r.resultedAt().toInstant()));
             }
             o.addPerformer(ref(laboratory));
-            log.add(scope, "performer", Outcome.LOSSY, "Messgeraet und messende Person nicht uebertragen, nur das Labor");
+            log.add(scope, "performer", Outcome.LOSSY, "Messgerät und messende Person nicht übertragen, nur das Labor");
 
             String ucum = value(o, r, scope, mapping);
             referenceRange(o, r, scope, ucum);
@@ -350,7 +350,7 @@ public final class BundleBuilder {
                 var m = mapping.get();
                 cc.addCoding(new Coding(m.system(), m.loinc(), CodeMapper.display(m, true)));
                 Outcome out = m.equivalence() == Equivalence.EQUIVALENT && m.isLoinc() ? Outcome.MAPPED : Outcome.LOSSY;
-                String target = m.isLoinc() ? m.loinc() : m.loinc() + " (ELGA-Ergaenzung, kein LOINC)";
+                String target = m.isLoinc() ? m.loinc() : m.loinc() + " (ELGA-Ergänzung, kein LOINC)";
                 log.add(scope, "code", out, target + (m.comment().isEmpty() ? "" : " (" + m.comment() + ")"));
             } else {
                 String why = mapping.map(CodeMapper.Mapping::comment).filter(c -> !c.isEmpty())
@@ -412,7 +412,7 @@ public final class BundleBuilder {
                             localUnit + " -> " + m.get().ucum());
                     return m.get().ucum();
                 }
-                log.add(scope, "unit", Outcome.UNMAPPED, "keine UCUM-Entsprechung fuer " + localUnit);
+                log.add(scope, "unit", Outcome.UNMAPPED, "keine UCUM-Entsprechung für " + localUnit);
                 return null;
             }
             String fallback = mapping.map(CodeMapper.Mapping::defaultUcum).orElse(null);
@@ -450,7 +450,7 @@ public final class BundleBuilder {
                 frr.getAge().setHigh(age);
             }
             log.add(scope, "referenceRange", Outcome.MAPPED,
-                    rr.appliesToGender() != null ? "mit Geschlechtsbezug" : "ohne Angabe, fuer wen er gilt");
+                    rr.appliesToGender() != null ? "mit Geschlechtsbezug" : "ohne Angabe, für wen er gilt");
         }
 
         private SimpleQuantity rangeQuantity(BigDecimal v, String unit, String ucum) {
@@ -605,7 +605,7 @@ public final class BundleBuilder {
 
         private void logReportLevel() {
             for (String note : report.notes()) {
-                log.add("report", "note", Outcome.DROPPED, "Hinweistext nicht uebertragen: " + abbreviate(note));
+                log.add("report", "note", Outcome.DROPPED, "Hinweistext nicht übertragen: " + abbreviate(note));
             }
             log.add("report", "timestamps", Outcome.LOSSY, "Zeitangaben ohne Zeitzone, Europe/Vienna angenommen");
         }

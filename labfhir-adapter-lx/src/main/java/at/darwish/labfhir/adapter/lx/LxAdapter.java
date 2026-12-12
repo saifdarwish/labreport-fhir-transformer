@@ -313,7 +313,7 @@ public class LxAdapter implements SourceAdapter {
     private static List<String> notes(Element root, List<String> skipped) {
         List<String> notes = new ArrayList<>();
         for (String code : skipped) {
-            notes.add("Administrativer Eintrag nicht als Ergebnis uebernommen: " + code);
+            notes.add("Administrativer Eintrag nicht als Ergebnis übernommen: " + code);
         }
         String disclaimer = Xml.text(root, "disclaimer");
         if (disclaimer != null) {

@@ -4,10 +4,12 @@ import at.darwish.labfhir.app.Transformer;
 import at.darwish.labfhir.core.FhirSupport;
 import at.darwish.labfhir.core.fhir.TransformationLog;
 import at.darwish.labfhir.core.fhir.TransformationLog.Outcome;
+import at.darwish.labfhir.core.model.LabResult;
 import at.darwish.labfhir.core.report.HtmlReport;
 import at.darwish.labfhir.core.validation.FhirValidator;
 import at.darwish.labfhir.core.validation.ValidationResult;
 import com.formdev.flatlaf.FlatLightLaf;
+import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Coding;
 import org.hl7.fhir.r4.model.Observation;
 
@@ -19,6 +21,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
+import javax.swing.JEditorPane;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -29,20 +32,22 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
-import javax.swing.JTextArea;
 import javax.swing.JToolBar;
 import javax.swing.KeyStroke;
+import javax.swing.ListSelectionModel;
+import javax.swing.RowFilter;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.TransferHandler;
+import javax.swing.UIManager;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
-import javax.swing.RowFilter;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
@@ -57,7 +62,13 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.prefs.Preferences;
 
 /**
@@ -72,6 +83,8 @@ public final class MainWindow extends JFrame {
     private static final String PREF_TX = "useTerminologyServer";
     private static final String TX_SERVER = "https://tx.fhir.org";
     private static final String APP_TITLE = "Laborbefund FHIR Transformer";
+    private static final String NOT_MAPPED = "nicht abgebildet";
+    private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm");
 
     private final Transformer transformer = new Transformer();
 
@@ -98,14 +111,17 @@ public final class MainWindow extends JFrame {
     private final JTabbedPane tabs = new JTabbedPane();
     private final DefaultTableModel resultsModel = readOnlyModel(
             "Untersuchung", "Wert", "Einheit", "Referenzbereich", "Bewertung", "Code");
-    private final DefaultTableModel logModel = readOnlyModel("Status", "Bereich", "Element", "Erläuterung");
-    private final DefaultTableModel validationModel = readOnlyModel("Schwere", "Ort", "Meldung");
+    private final JTable resultsTable = table(resultsModel);
+    private final JEditorPane detail = new JEditorPane("text/html", "");
+    private final DefaultTableModel logModel = readOnlyModel("Status", "Untersuchung / Bereich", "Element", "Erläuterung");
+    private final DefaultTableModel validationModel = readOnlyModel("Schwere", "Anzahl", "Ort", "Meldung");
     private final JTable logTable = table(logModel);
     private final JTable validationTable = table(validationModel);
     private final JComboBox<String> logFilter = new JComboBox<>(new String[]{"Alle Einträge", "Nur Abweichungen"});
     private final JCheckBox showInfos = new JCheckBox("Hinweise anzeigen");
-    private final JTextArea bundleArea = monospaced();
-    private final JTextArea sourceArea = monospaced();
+    private final JCheckBox groupIssues = new JCheckBox("Gleiche Meldungen zusammenfassen", true);
+    private final CodeView bundleView = new CodeView(CodeView.Language.JSON);
+    private final CodeView sourceView = new CodeView(CodeView.Language.XML);
 
     // status bar
     private final JLabel status = new JLabel("Bereit.");
@@ -114,6 +130,11 @@ public final class MainWindow extends JFrame {
     private Transformer.Result current;
     private ValidationResult validation;
     private String validationMode;
+    private String bundleJson = "";
+    /** Observations in table order (model index), for the detail view. */
+    private final List<Observation> observations = new ArrayList<>();
+    private final List<Integer> observationEntries = new ArrayList<>();
+    private final Map<String, String> testNames = new HashMap<>();
 
     public MainWindow() {
         super(APP_TITLE);
@@ -138,8 +159,16 @@ public final class MainWindow extends JFrame {
 
     /** Starts the interface on the event dispatch thread. */
     public static void launch() {
-        FlatLightLaf.setup();
+        setupLookAndFeel();
         SwingUtilities.invokeLater(() -> new MainWindow().setVisible(true));
+    }
+
+    static void setupLookAndFeel() {
+        FlatLightLaf.setup();
+        UIManager.put("Table.alternateRowColor", new Color(0xF7F8FA));
+        UIManager.put("Table.showHorizontalLines", false);
+        UIManager.put("TableHeader.font", UIManager.getFont("Label.font").deriveFont(Font.BOLD));
+        UIManager.put("TabbedPane.showTabSeparators", false);
     }
 
     // ------------------------------------------------------------------ layout
@@ -256,33 +285,60 @@ public final class MainWindow extends JFrame {
     }
 
     private JComponent content() {
-        JTable results = table(resultsModel);
-        results.getColumnModel().getColumn(0).setPreferredWidth(320);
-        results.getColumnModel().getColumn(3).setPreferredWidth(140);
-        tabs.addTab("Ergebnisse", new JScrollPane(results));
+        resultsTable.getColumnModel().getColumn(0).setPreferredWidth(340);
+        resultsTable.getColumnModel().getColumn(1).setCellRenderer(rightAligned());
+        resultsTable.getColumnModel().getColumn(3).setPreferredWidth(140);
+        resultsTable.getColumnModel().getColumn(4).setCellRenderer(new StatusRenderer());
+        resultsTable.getColumnModel().getColumn(5).setCellRenderer(new StatusRenderer());
+        resultsTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        resultsTable.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                showDetail();
+            }
+        });
+        detail.setEditable(false);
+        detail.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, Boolean.TRUE);
+        detail.setFont(UIManager.getFont("Label.font"));
+        JScrollPane detailScroll = new JScrollPane(detail);
+        detailScroll.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, new Color(0xDADCE0)));
+        JSplitPane results = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(resultsTable), detailScroll);
+        results.setResizeWeight(0.62);
+        results.setBorder(null);
+        tabs.addTab("Ergebnisse", results);
 
         logTable.getColumnModel().getColumn(0).setCellRenderer(new StatusRenderer());
-        logTable.getColumnModel().getColumn(0).setPreferredWidth(130);
-        logTable.getColumnModel().getColumn(3).setPreferredWidth(520);
+        logTable.getColumnModel().getColumn(0).setPreferredWidth(120);
+        logTable.getColumnModel().getColumn(1).setPreferredWidth(300);
+        logTable.getColumnModel().getColumn(2).setPreferredWidth(150);
+        logTable.getColumnModel().getColumn(3).setPreferredWidth(560);
         logFilter.addActionListener(e -> applyLogFilter());
         tabs.addTab("Protokoll", withFilter(logTable, logFilter));
 
         validationTable.getColumnModel().getColumn(0).setCellRenderer(new StatusRenderer());
-        validationTable.getColumnModel().getColumn(0).setPreferredWidth(90);
-        validationTable.getColumnModel().getColumn(1).setPreferredWidth(320);
-        validationTable.getColumnModel().getColumn(2).setPreferredWidth(620);
+        validationTable.getColumnModel().getColumn(0).setPreferredWidth(80);
+        validationTable.getColumnModel().getColumn(1).setPreferredWidth(60);
+        validationTable.getColumnModel().getColumn(1).setCellRenderer(rightAligned());
+        validationTable.getColumnModel().getColumn(2).setPreferredWidth(330);
+        validationTable.getColumnModel().getColumn(3).setPreferredWidth(640);
         showInfos.addActionListener(e -> applyValidationFilter());
-        tabs.addTab("Validierung", withFilter(validationTable, showInfos));
+        groupIssues.addActionListener(e -> {
+            if (validation != null) {
+                fillValidation(validation);
+            }
+        });
+        tabs.addTab("Validierung", withFilter(validationTable, groupIssues, showInfos));
 
-        tabs.addTab("FHIR-Bundle (JSON)", new JScrollPane(bundleArea));
-        tabs.addTab("Befund (XML)", new JScrollPane(sourceArea));
+        tabs.addTab("FHIR-Bundle (JSON)", bundleView);
+        tabs.addTab("Befund (XML)", sourceView);
         return tabs;
     }
 
-    private static JComponent withFilter(JTable table, JComponent filter) {
+    private static JComponent withFilter(JTable table, JComponent... filters) {
         JPanel p = new JPanel(new BorderLayout());
         JPanel bar = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
-        bar.add(filter);
+        for (JComponent f : filters) {
+            bar.add(f);
+        }
         p.add(bar, BorderLayout.NORTH);
         p.add(new JScrollPane(table), BorderLayout.CENTER);
         return p;
@@ -301,11 +357,10 @@ public final class MainWindow extends JFrame {
         return p;
     }
 
-    private static JTextArea monospaced() {
-        JTextArea a = new JTextArea();
-        a.setEditable(false);
-        a.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
-        return a;
+    private static DefaultTableCellRenderer rightAligned() {
+        DefaultTableCellRenderer r = new DefaultTableCellRenderer();
+        r.setHorizontalAlignment(SwingConstants.RIGHT);
+        return r;
     }
 
     private static DefaultTableModel readOnlyModel(String... columns) {
@@ -328,8 +383,9 @@ public final class MainWindow extends JFrame {
             }
         };
         t.setRowSorter(new TableRowSorter<>(model));
-        t.setRowHeight(t.getRowHeight() + 4);
+        t.setRowHeight(t.getRowHeight() + 6);
         t.setAutoResizeMode(JTable.AUTO_RESIZE_LAST_COLUMN);
+        t.setFillsViewportHeight(true);
         return t;
     }
 
@@ -340,30 +396,36 @@ public final class MainWindow extends JFrame {
         fc.setFileFilter(new FileNameExtensionFilter("Befund-XML (*.xml)", "xml"));
         if (fc.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             PREFS.put(PREF_LAST_DIR, fc.getSelectedFile().getParent());
-            convert(fc.getSelectedFile().toPath());
+            open(fc.getSelectedFile().toPath());
         }
     }
 
-    private void convert(Path file) {
+    /** Converts and shows a report file. */
+    void open(Path file) {
         String selected = ((String) sourceBox.getSelectedItem()).toLowerCase();
         String source = "automatisch".equals(selected) ? null : selected;
         try {
             current = transformer.convert(file, source, null);
             validation = null;
+            indexTestNames();
             fillResults();
             fillLog(current.output().log());
             validationModel.setRowCount(0);
-            bundleArea.setText(FhirSupport.r4().newJsonParser().setPrettyPrint(true)
-                    .encodeResourceToString(current.output().bundle()));
-            bundleArea.setCaretPosition(0);
-            sourceArea.setText(current.sourceText());
-            sourceArea.setCaretPosition(0);
+            bundleJson = FhirSupport.r4().newJsonParser().setPrettyPrint(true)
+                    .encodeResourceToString(current.output().bundle());
+            bundleView.setContent(bundleJson);
+            sourceView.setContent(current.sourceText());
             setTitle(file.getFileName() + " – " + APP_TITLE);
             fileLabel.setText(file.getFileName() + "   (Quellformat " + current.sourceId().toUpperCase() + ")");
             updateHeader();
             cards.show(centre, "content");
             tabs.setSelectedIndex(0);
-            int n = current.report().results().size();
+            if (resultsTable.getRowCount() > 0) {
+                resultsTable.setRowSelectionInterval(0, 0);
+            } else {
+                showDetail();
+            }
+            int n = observations.size();
             status.setText(n == 0
                     ? "Keine Ergebnisse gefunden. Bitte Quellformat und Aufbau der Datei prüfen."
                     : "Umgewandelt: " + n + " Ergebnisse. Zum Prüfen „Validieren“ wählen.");
@@ -392,7 +454,7 @@ public final class MainWindow extends JFrame {
         }
         FhirValidator validator = new FhirValidator(Path.of(jar), txBox.isSelected() ? TX_SERVER : null);
         validationMode = validator.mode();
-        setBusy(true, "Validierung läuft (" + validationMode + ") ...");
+        setBusy(true, "Validierung läuft (" + validationMode + ") ... das kann bis zu einer Minute dauern.");
         validationBadge.show("Validierung läuft", Badge.Tone.BUSY);
         new SwingWorker<ValidationResult, Void>() {
             @Override
@@ -404,14 +466,7 @@ public final class MainWindow extends JFrame {
             protected void done() {
                 setBusy(false, null);
                 try {
-                    validation = get();
-                    fillValidation(validation);
-                    updateHeader();
-                    status.setText("Validierung abgeschlossen: " + validation.errors() + " Fehler, "
-                            + validation.warnings() + " Warnungen (" + validationMode + ").");
-                    if (validation.errors() > 0) {
-                        tabs.setSelectedIndex(2);
-                    }
+                    showValidation(get(), validationMode);
                 } catch (Exception e) {
                     updateHeader();
                     showError("Die Validierung ist fehlgeschlagen.", e);
@@ -419,6 +474,20 @@ public final class MainWindow extends JFrame {
                 updateActions();
             }
         }.execute();
+    }
+
+    /** Shows a validation result (also used by tests). */
+    void showValidation(ValidationResult result, String mode) {
+        validation = result;
+        validationMode = mode;
+        fillValidation(validation);
+        updateHeader();
+        showDetail();
+        status.setText("Validierung abgeschlossen: " + validation.errors() + " Fehler, "
+                + validation.warnings() + " Warnungen (" + validationMode + ").");
+        if (validation.errors() > 0) {
+            tabs.setSelectedIndex(2);
+        }
     }
 
     private void chooseValidator() {
@@ -442,7 +511,7 @@ public final class MainWindow extends JFrame {
         }
         Path target = chooseTarget(baseName() + "_bundle.json", "JSON (*.json)", "json");
         if (target != null) {
-            write(target, bundleArea.getText());
+            write(target, bundleJson);
         }
     }
 
@@ -489,10 +558,24 @@ public final class MainWindow extends JFrame {
 
     // ------------------------------------------------------------------ view updates
 
+    private void indexTestNames() {
+        testNames.clear();
+        for (LabResult r : current.report().results()) {
+            if (r.localCode() != null && r.displayName() != null && !r.displayName().isBlank()) {
+                testNames.putIfAbsent(r.localCode(), r.displayName());
+            }
+        }
+    }
+
     private void fillResults() {
         resultsModel.setRowCount(0);
-        for (var e : current.output().bundle().getEntry()) {
-            if (e.getResource() instanceof Observation o) {
+        observations.clear();
+        observationEntries.clear();
+        List<Bundle.BundleEntryComponent> entries = current.output().bundle().getEntry();
+        for (int i = 0; i < entries.size(); i++) {
+            if (entries.get(i).getResource() instanceof Observation o) {
+                observations.add(o);
+                observationEntries.add(i);
                 resultsModel.addRow(new Object[]{
                         o.getCode().getText(), value(o),
                         o.hasValueQuantity() && o.getValueQuantity().hasUnit() ? o.getValueQuantity().getUnit() : "",
@@ -505,30 +588,163 @@ public final class MainWindow extends JFrame {
     private void fillLog(TransformationLog log) {
         logModel.setRowCount(0);
         for (TransformationLog.Entry e : log.entries()) {
-            logModel.addRow(new Object[]{label(e.outcome()), e.scope(), e.item(), e.detail()});
+            logModel.addRow(new Object[]{Texts.outcome(e.outcome()), Texts.scope(e.scope(), testNames),
+                    Texts.element(e.item()), e.detail()});
         }
         applyLogFilter();
     }
 
     private void fillValidation(ValidationResult result) {
         validationModel.setRowCount(0);
-        for (ValidationResult.Issue i : result.issues()) {
-            validationModel.addRow(new Object[]{severity(i.severity()), i.location(), i.message()});
+        Bundle bundle = current.output().bundle();
+        if (groupIssues.isSelected()) {
+            Map<String, List<ValidationResult.Issue>> groups = new LinkedHashMap<>();
+            for (ValidationResult.Issue i : result.issues()) {
+                groups.computeIfAbsent(Texts.severity(i.severity()) + "\u0000" + i.message(), k -> new ArrayList<>()).add(i);
+            }
+            groups.values().stream()
+                    .sorted((a, b) -> rank(a.getFirst().severity()) - rank(b.getFirst().severity()))
+                    .forEach(g -> validationModel.addRow(new Object[]{
+                            Texts.severity(g.getFirst().severity()), g.size(),
+                            Texts.locations(g.stream().map(ValidationResult.Issue::location).toList(), bundle),
+                            g.getFirst().message()}));
+        } else {
+            result.issues().stream()
+                    .sorted((a, b) -> rank(a.severity()) - rank(b.severity()))
+                    .forEach(i -> validationModel.addRow(new Object[]{
+                            Texts.severity(i.severity()), 1, Texts.location(i.location(), bundle), i.message()}));
         }
         applyValidationFilter();
+    }
+
+    private static int rank(String severity) {
+        return switch (Texts.severity(severity)) {
+            case "Fehler" -> 0;
+            case "Warnung" -> 1;
+            default -> 2;
+        };
     }
 
     private void applyLogFilter() {
         @SuppressWarnings("unchecked")
         TableRowSorter<DefaultTableModel> s = (TableRowSorter<DefaultTableModel>) logTable.getRowSorter();
         s.setRowFilter(logFilter.getSelectedIndex() == 1
-                ? RowFilter.notFilter(RowFilter.regexFilter("^" + label(Outcome.MAPPED) + "$", 0)) : null);
+                ? RowFilter.notFilter(RowFilter.regexFilter("^" + Texts.outcome(Outcome.MAPPED) + "$", 0)) : null);
     }
 
     private void applyValidationFilter() {
         @SuppressWarnings("unchecked")
         TableRowSorter<DefaultTableModel> s = (TableRowSorter<DefaultTableModel>) validationTable.getRowSorter();
         s.setRowFilter(showInfos.isSelected() ? null : RowFilter.notFilter(RowFilter.regexFilter("^Hinweis$", 0)));
+    }
+
+    /** Detail view for the selected result: everything known about it in one place. */
+    private void showDetail() {
+        int view = resultsTable.getSelectedRow();
+        if (current == null || view < 0) {
+            detail.setText(html("<p class='muted'>Ergebnis in der Tabelle auswählen, um Details zu sehen.</p>"));
+            return;
+        }
+        int row = resultsTable.convertRowIndexToModel(view);
+        Observation o = observations.get(row);
+        int entry = observationEntries.get(row);
+        StringBuilder b = new StringBuilder();
+        b.append("<h3>").append(esc(o.getCode().getText())).append("</h3><table>");
+        rowHtml(b, "Wert", value(o) + (o.hasValueQuantity() && o.getValueQuantity().hasUnit()
+                ? " " + o.getValueQuantity().getUnit() + "  (UCUM: " + o.getValueQuantity().getCode() + ")" : ""));
+        if (o.hasReferenceRange() && o.getReferenceRangeFirstRep().hasText()) {
+            rowHtml(b, "Referenzbereich", o.getReferenceRangeFirstRep().getText());
+        }
+        if (!assessment(o).isEmpty()) {
+            rowHtml(b, "Bewertung", assessment(o));
+        }
+        for (Coding c : o.getCode().getCoding()) {
+            rowHtml(b, codeSystem(c.getSystem()), c.getCode() + (c.hasDisplay() ? " – " + c.getDisplay() : ""));
+        }
+        if (o.hasEffectiveDateTimeType()) {
+            rowHtml(b, "Messzeitpunkt", o.getEffectiveDateTimeType().getValue().toInstant()
+                    .atZone(ZoneId.of("Europe/Vienna")).format(TIME));
+        }
+        rowHtml(b, "Status", o.getStatus() == null ? "" : o.getStatus().getDisplay());
+        for (var n : o.getNote()) {
+            rowHtml(b, "Hinweis", n.getText());
+        }
+        b.append("</table>");
+
+        String scope = localCode(o);
+        List<TransformationLog.Entry> log = current.output().log().entries().stream()
+                .filter(e -> scope != null && scope.equals(e.scope()) && e.outcome() != Outcome.MAPPED).toList();
+        b.append("<h4>Übertragung</h4>");
+        if (log.isEmpty()) {
+            b.append("<p class='ok'>Alle Angaben vollständig übertragen.</p>");
+        } else {
+            b.append("<table>");
+            for (TransformationLog.Entry e : log) {
+                rowHtml(b, Texts.element(e.item()), Texts.outcome(e.outcome()) + ": " + e.detail());
+            }
+            b.append("</table>");
+        }
+        if (validation != null) {
+            List<ValidationResult.Issue> issues = validation.issues().stream()
+                    .filter(i -> Texts.entryIndex(i.location()) == entry && !"information".equals(i.severity())).toList();
+            b.append("<h4>Validierung</h4>");
+            if (issues.isEmpty()) {
+                b.append("<p class='ok'>Keine Fehler oder Warnungen.</p>");
+            } else {
+                b.append("<table>");
+                for (ValidationResult.Issue i : issues) {
+                    rowHtml(b, Texts.severity(i.severity()), i.message());
+                }
+                b.append("</table>");
+            }
+        }
+        detail.setText(html(b.toString()));
+        detail.setCaretPosition(0);
+    }
+
+    private static String html(String body) {
+        return "<html><head><style>"
+                + "body{font-family:sans-serif;margin:8px 12px;color:#202124}"
+                + "h3{margin:0 0 6px 0;font-size:1.15em}h4{margin:10px 0 4px 0;color:#3c4043}"
+                + "td{padding:1px 12px 1px 0;vertical-align:top}td.k{color:#5f6368;white-space:nowrap}"
+                + ".muted{color:#80868b}.ok{color:#1b6e2e}"
+                + "</style></head><body>" + body + "</body></html>";
+    }
+
+    private static void rowHtml(StringBuilder b, String key, String value) {
+        b.append("<tr><td class='k'>").append(esc(key)).append("</td><td>").append(esc(value)).append("</td></tr>");
+    }
+
+    private static String esc(String s) {
+        return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+
+    private static String codeSystem(String system) {
+        if (system == null) {
+            return "Code";
+        }
+        if ("http://loinc.org".equals(system)) {
+            return "LOINC";
+        }
+        if (system.contains("elga")) {
+            return "ELGA-Code";
+        }
+        if (system.endsWith(":test-code")) {
+            return "Lokaler Testcode";
+        }
+        if (system.endsWith(":analysis-code")) {
+            return "Lokaler Analysecode";
+        }
+        return system;
+    }
+
+    private static String localCode(Observation o) {
+        for (Coding c : o.getCode().getCoding()) {
+            if (c.getSystem() != null && c.getSystem().endsWith(":test-code")) {
+                return c.getCode();
+            }
+        }
+        return null;
     }
 
     private void resetHeader() {
@@ -543,7 +759,7 @@ public final class MainWindow extends JFrame {
             resetHeader();
             return;
         }
-        int n = current.report().results().size();
+        int n = observations.size();
         resultsBadge.show(n == 0 ? "Keine Ergebnisse gefunden" : n + " Ergebnisse",
                 n == 0 ? Badge.Tone.ERROR : Badge.Tone.NEUTRAL);
 
@@ -551,7 +767,7 @@ public final class MainWindow extends JFrame {
         int lossy = counts.get(Outcome.LOSSY);
         int unmapped = counts.get(Outcome.UNMAPPED);
         logBadge.show("Übertragung: " + lossy + " mit Verlust, " + unmapped + " nicht abgebildet",
-                unmapped > 0 ? Badge.Tone.WARN : lossy > 0 ? Badge.Tone.WARN : Badge.Tone.OK);
+                lossy + unmapped > 0 ? Badge.Tone.WARN : Badge.Tone.OK);
 
         if (validation == null) {
             validationBadge.show("Nicht validiert", Badge.Tone.NEUTRAL);
@@ -561,7 +777,7 @@ public final class MainWindow extends JFrame {
             validationBadge.show("Gültig (" + validation.warnings() + " Warnungen)", Badge.Tone.OK);
         }
 
-        tabs.setTitleAt(0, "Ergebnisse (" + resultsModel.getRowCount() + ")");
+        tabs.setTitleAt(0, "Ergebnisse (" + n + ")");
         tabs.setTitleAt(1, "Protokoll (" + (lossy + unmapped) + " Abweichungen)");
         tabs.setTitleAt(2, validation == null ? "Validierung"
                 : "Validierung (" + validation.errors() + " Fehler, " + validation.warnings() + " Warnungen)");
@@ -589,33 +805,18 @@ public final class MainWindow extends JFrame {
 
     private void showError(String message, Exception e) {
         Throwable cause = e instanceof java.util.concurrent.ExecutionException && e.getCause() != null ? e.getCause() : e;
-        status.setText(message);
-        JOptionPane.showMessageDialog(this, message + "\n\n" + cause.getMessage(), "Fehler", JOptionPane.ERROR_MESSAGE);
+        status.setText(message + " " + cause.getMessage());
+        if (isShowing()) {
+            JOptionPane.showMessageDialog(this, message + "\n\n" + cause.getMessage(), "Fehler", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     // ------------------------------------------------------------------ texts
 
-    private static String label(Outcome o) {
-        return switch (o) {
-            case MAPPED -> "Vollständig";
-            case LOSSY -> "Mit Verlust";
-            case UNMAPPED -> "Nicht abgebildet";
-            case DROPPED -> "Verworfen";
-        };
-    }
-
-    private static String severity(String s) {
-        return switch (s) {
-            case "fatal", "error" -> "Fehler";
-            case "warning" -> "Warnung";
-            default -> "Hinweis";
-        };
-    }
-
     private static String value(Observation o) {
         if (o.hasValueQuantity()) {
             var q = o.getValueQuantity();
-            return (q.hasComparator() ? q.getComparator().toCode() + " " : "") + q.getValue().toPlainString();
+            return (q.hasComparator() ? q.getComparator().toCode() + " " : "") + Texts.number(q.getValue());
         }
         if (o.hasValueStringType()) {
             return o.getValueStringType().getValue();
@@ -653,7 +854,50 @@ public final class MainWindow extends JFrame {
                 return "ELGA " + c.getCode();
             }
         }
-        return "nicht abgebildet";
+        return NOT_MAPPED;
+    }
+
+    // ------------------------------------------------------------------ test access
+
+    JTabbedPane tabs() {
+        return tabs;
+    }
+
+    JTable resultsTable() {
+        return resultsTable;
+    }
+
+    JTable logTable() {
+        return logTable;
+    }
+
+    JTable validationTable() {
+        return validationTable;
+    }
+
+    JComboBox<String> logFilter() {
+        return logFilter;
+    }
+
+    JCheckBox groupIssues() {
+        return groupIssues;
+    }
+
+    /** Visible text of the detail view, without markup. */
+    String detailText() {
+        try {
+            return detail.getDocument().getText(0, detail.getDocument().getLength());
+        } catch (javax.swing.text.BadLocationException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    String statusText() {
+        return status.getText();
+    }
+
+    String badgeTexts() {
+        return resultsBadge.getText() + " | " + logBadge.getText() + " | " + validationBadge.getText();
     }
 
     // ------------------------------------------------------------------ helpers
@@ -667,8 +911,8 @@ public final class MainWindow extends JFrame {
             if (!selected) {
                 c.setForeground(switch (String.valueOf(value)) {
                     case "Vollständig" -> Badge.Tone.OK.foreground;
-                    case "Mit Verlust", "Warnung" -> Badge.Tone.WARN.foreground;
-                    case "Nicht abgebildet", "Fehler" -> Badge.Tone.ERROR.foreground;
+                    case "Mit Verlust", "Warnung", "erhöht", "erniedrigt" -> Badge.Tone.WARN.foreground;
+                    case "Nicht abgebildet", "Fehler", "stark erhöht", "stark erniedrigt", NOT_MAPPED -> Badge.Tone.ERROR.foreground;
                     case "Verworfen", "Hinweis" -> Color.GRAY;
                     default -> table.getForeground();
                 });
@@ -690,7 +934,7 @@ public final class MainWindow extends JFrame {
             try {
                 List<File> files = (List<File>) support.getTransferable().getTransferData(DataFlavor.javaFileListFlavor);
                 if (!files.isEmpty()) {
-                    convert(files.getFirst().toPath());
+                    open(files.getFirst().toPath());
                     return true;
                 }
             } catch (Exception e) {
