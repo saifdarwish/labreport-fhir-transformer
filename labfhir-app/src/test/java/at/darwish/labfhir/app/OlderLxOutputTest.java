@@ -65,4 +65,16 @@ class OlderLxOutputTest {
         assertThat(r.output().log().entries()).anyMatch(e -> "effective".equals(e.item())
                 && e.outcome() == at.darwish.labfhir.core.fhir.TransformationLog.Outcome.LOSSY);
     }
+
+    @Test
+    void listedCodeWithoutLoincIsReportedNotThrown(@TempDir Path dir) throws Exception {
+        // ACTKA is listed in the code table as unmatched (no suitable LOINC)
+        String xml = XML.replace("<test_code>PCO2</test_code></test>",
+                "<test_code>ACTK</test_code></test><analysis_code>ACTKA</analysis_code>");
+        Path file = dir.resolve("ohne_loinc.xml");
+        Files.writeString(file, xml);
+        Transformer.Result r = new Transformer().convert(file, null, null);
+        assertThat(r.output().log().entries()).anyMatch(e -> "ACTK".equals(e.scope()) && "code".equals(e.item())
+                && e.outcome() == at.darwish.labfhir.core.fhir.TransformationLog.Outcome.UNMAPPED);
+    }
 }

@@ -105,5 +105,19 @@ RPROTU;RPROTU;;;5804-0;Protein [Mass/volume] in Urine by Test strip;Totalprotein
 RSGU;RSGU;;;5811-5;Specific gravity of Urine by Test strip;Spezifisches Gewicht /Urin Teststreifen;equivalent;;semiquantitativ
 RUBILU;RUBILU;;;20405-7;Urobilinogen [Mass/volume] in Urine by Test strip;Urobilinogen /Urin Teststreifen;equivalent;;
 ACTKA;ACTK;;;;;;unmatched;;ACT (Kaolin) im Vollblut: in der Goldliste nur für plättchenarmes Plasma (48344-6), kein passender Code
-O2HBA;O2HBA;;;;;;unmatched;;Analysecode deutet auf arteriell, Bezeichnung sagt venös, nicht eindeutig, daher nicht zugeordnet
 BGREM;BGREM;;;;;;unmatched;;Freitext-Bemerkung ohne passenden Ergebniscode
+BPHA;BPH;;;2744-1;pH of Arterial blood;pH arteriell;equivalent;[pH];
+BPHV;BPH;;;2746-6;pH of Venous blood;pH venös;equivalent;[pH];
+PCO2A;PCO2;;;2019-8;Carbon dioxide [Partial pressure] in Arterial blood;pCO2 arteriell;equivalent;;
+PO2A;PO2;;;2703-7;Oxygen [Partial pressure] in Arterial blood;pO2 arteriell;equivalent;;
+THBA;THB;;;30313-1;Hemoglobin [Mass/volume] in Arterial blood;Totales Hämoglobin arteriell;equivalent;;
+HCTA;HCT;;;32354-3;Hematocrit [Volume Fraction] of Arterial blood by calculation;Hämatokrit arteriell;equivalent;;
+SO2A;SO2;;;2708-6;Oxygen saturation in Arterial blood;O2-Sättigung arteriell;equivalent;;
+O2HBA;O2HB;;;2714-4;Fractional oxyhemoglobin in Arterial blood;Oxygeniertes Hämoglobin arteriell;equivalent;;ein Testdatensatz bezeichnet diesen Analysecode als venös, alle übrigen als arteriell
+O2HBV;O2HB;;;2716-9;Fractional oxyhemoglobin in Venous blood;Oxygeniertes Hämoglobin venös;equivalent;;
+CLA;CL;;;41650-3;Chloride [Moles/volume] in Arterial blood;Chlorid arteriell;equivalent;;
+GLUA;GLU;;;41651-1;Glucose [Mass/volume] in Arterial blood;Glucose arteriell;equivalent;;
+LAKTA;LAKT;;;2518-9;Lactate [Moles/volume] in Arterial blood;Laktat arteriell;equivalent;;
+LAKTV;LAKT;;;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;equivalent;;
+O2KA;O2K;;;59274-1;Oxygen content in Arterial blood by calculation;O2 Gehalt arteriell;equivalent;;
+O2KV;O2K;;;60841-4;Oxygen content in Venous blood by calculation;tO2 venös;equivalent;;

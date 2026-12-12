@@ -65,6 +65,7 @@ class LxCodeTableTest {
             assertThat(m.defaultUcum()).isEqualTo("[pH]");
         });
         assertThat(codes.lookup("RNITU", "RNITU", "UNZ")).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("5802-4");
+        assertThat(codes.lookup("O2HBA", "O2HB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("2714-4");
         assertThat(codes.lookup("ACTKA", "ACTK", null)).get().extracting(CodeMapper.Mapping::equivalence)
                 .isEqualTo(Equivalence.UNMATCHED);
         // without an analysis code the synthetic material-based rows still apply

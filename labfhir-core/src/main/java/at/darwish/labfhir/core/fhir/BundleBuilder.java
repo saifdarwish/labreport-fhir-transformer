@@ -312,7 +312,7 @@ public final class BundleBuilder {
             String material = material(r, specimens);
             Optional<CodeMapper.Mapping> mapping = codes.lookup(r.localVariantCode(), r.localCode(), material);
             o.setCode(code(r, scope, mapping));
-            if (mapping.isPresent() && VITAL_SIGN_CODES.contains(mapping.get().loinc())) {
+            if (mapping.isPresent() && mapping.get().loinc() != null && VITAL_SIGN_CODES.contains(mapping.get().loinc())) {
                 // FHIR core applies the vital signs profile to these LOINC codes automatically
                 o.addCategory(new CodeableConcept(new Coding(EuLab.OBSERVATION_CATEGORY, "vital-signs", "Vital Signs")));
                 log.add(scope, "category", Outcome.LOSSY,
