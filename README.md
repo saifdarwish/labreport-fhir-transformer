@@ -79,11 +79,25 @@ mvn verify
 
 Danach liegt das ausführbare Programm unter `labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar`.
 
-Einen Befund umwandeln:
+### Desktop-Oberfläche
+
+Ohne Argumente gestartet öffnet sich die Oberfläche:
+
+```
+java -jar labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar
+```
+
+Einen Befund öffnen (oder in das Fenster ziehen). Die Oberfläche zeigt nebeneinander den
+Quellbefund, das erzeugte FHIR-Bundle sowie das Transformations-Protokoll und das
+Ergebnis der Validierung. Bundle und ein HTML-Bericht lassen sich speichern. Für die
+Validierung wird beim ersten Mal nach dem Pfad zu `validator_cli.jar` gefragt.
+
+### Kommandozeile
+
+Einen Befund umwandeln (das Quellformat wird automatisch erkannt):
 
 ```
 java -jar labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar convert \
-    --source lx \
     --in labfhir-app/src/test/resources/lx/lx_bga_venoes_synthetisch.xml \
     --out bundle.json
 ```
@@ -96,7 +110,7 @@ werden: `validator_cli.jar`, Version 7.0.5):
 
 ```
 java -jar labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar convert \
-    --source lx --in <befund.xml> --out bundle.json \
+    --in <befund.xml> --out bundle.json --report bericht.html \
     --validator <pfad>/validator_cli.jar
 ```
 

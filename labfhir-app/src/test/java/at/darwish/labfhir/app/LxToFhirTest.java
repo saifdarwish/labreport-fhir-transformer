@@ -34,6 +34,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 class LxToFhirTest {
 
     private static BundleBuilder.Output output;
+    private static LabReport sourceReport;
 
     @BeforeAll
     static void build() throws Exception {
@@ -44,6 +45,7 @@ class LxToFhirTest {
         BundleBuilder builder = new BundleBuilder(
                 CodeMapper.fromResource("/lx/codes-testkorpus.csv"),
                 UnitMapper.defaults(), SpecimenTypeMapper.defaults(), SectionMapper.defaults());
+        sourceReport = report;
         output = builder.build(report);
     }
 
@@ -127,6 +129,14 @@ class LxToFhirTest {
     void marksBodyTemperatureAsVitalSign() {
         assertThat(observation("8310-5").getCategory())
                 .extracting(c -> c.getCodingFirstRep().getCode()).contains("vital-signs");
+    }
+
+    @Test
+    void rendersHtmlReport() {
+        String html = at.darwish.labfhir.core.report.HtmlReport.render(
+                sourceReport, output.bundle(), output.log(), null, null);
+        assertThat(html).contains("<h1>Transformationsbericht</h1>", "2519-7", "Transformations-Protokoll",
+                "Nicht validiert", "&lt; 5.0");
     }
 
     @Test
