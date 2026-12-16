@@ -27,3 +27,6 @@ testdaten-raw/
 
 # Persoenliche Arbeitsnotizen
 NOTIZEN*.md
+
+# Ausgaben des Stapellaufs
+/eval/ausgabe/

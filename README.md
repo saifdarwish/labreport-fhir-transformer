@@ -54,6 +54,7 @@ Das Repository enthält ausschließlich synthetische bzw. anonymisierte Testdate
 | `labfhir-adapter-molis` | Eingangsadapter für das Befund-XML des bisherigen Laborsystems |
 | `labfhir-app` | Kommandozeile und Desktop-Oberfläche |
 | `docs` | Entwurfsdokumentation (Diagramme) |
+| `eval` | Stapellauf für die Auswertung und Ergebnisse mit den synthetischen Testbefunden |
 
 ## Verwendete Standards und Versionen
 
@@ -143,3 +144,25 @@ mvn verify -Dlabfhir.validator=<pfad>/validator_cli.jar
 | `labfhir-core/src/main/resources/labfhir/sections.csv` | Befundgruppen auf LOINC-Sektionscodes |
 
 Das Repository enthält nur die Codes der Testbefunde.
+
+## Auswertung wiederholen
+
+Das Skript `eval/stapellauf.sh` wandelt alle Befunde eines Ordners um und schreibt je
+Befund das Bundle, einen HTML-Bericht, die Programmausgabe und am Ende eine
+Zusammenfassung als CSV (Anzahl der Ergebnisse, Angaben je Status, Fehler und
+Warnungen des Validators).
+
+```
+mvn package
+VALIDATOR=<pfad>/validator_cli.jar eval/stapellauf.sh
+```
+
+Ohne Angabe eines Ordners werden die synthetischen Testbefunde verwendet; das
+Ergebnis dieses Laufs liegt in `eval/ergebnisse-synthetisch.csv`. Die Ausgaben
+landen in `eval/ausgabe/` und werden nicht versioniert.
+
+## Lizenz
+
+Der Quellcode steht unter der MIT-Lizenz (siehe `LICENSE`). Für die enthaltenen
+Codes aus LOINC, SNOMED CT, UCUM und ELGA gelten deren eigene Bedingungen
+(siehe `NOTICE`).

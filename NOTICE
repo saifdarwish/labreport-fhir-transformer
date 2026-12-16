@@ -1,0 +1,29 @@
+Hinweise zu Inhalten Dritter
+
+Die MIT-Lizenz in LICENSE gilt für den Quellcode dieses Repositorys. Die
+Abbildungstabellen enthalten zusätzlich Codes und Bezeichnungen aus
+Terminologien, für die eigene Nutzungsbedingungen gelten:
+
+LOINC
+  This material contains content from LOINC (http://loinc.org). LOINC is
+  copyright (c) 1995-2026, Regenstrief Institute, Inc. and the Logical
+  Observation Identifiers Names and Codes (LOINC) Committee and is available
+  at no cost under the license at http://loinc.org/license. LOINC(R) is a
+  registered United States trademark of Regenstrief Institute, Inc.
+
+SNOMED CT
+  Die Tabelle der Probenarten enthält einzelne SNOMED-CT-Konzeptkennungen.
+  SNOMED CT ist Eigentum von SNOMED International; die Nutzung richtet sich
+  nach dessen Lizenzbedingungen (https://www.snomed.org).
+
+UCUM
+  Einheiten nach The Unified Code for Units of Measure, (c) Regenstrief
+  Institute, Inc., Nutzungsbedingungen unter https://ucum.org.
+
+ELGA
+  Codes der ELGA-Laborparameter-Ergänzung stammen aus dem österreichischen
+  Terminologie-Browser der ELGA GmbH (https://termgit.elga.gv.at).
+
+Verwendete Bibliotheken (HAPI FHIR, FlatLaf, picocli u. a.) stehen unter
+eigenen Lizenzen, überwiegend Apache License 2.0; sie werden beim Bauen über
+Maven bezogen.
