@@ -11,7 +11,7 @@ import java.awt.GraphicsEnvironment;
  * available); with arguments the command line is used.
  */
 @Command(name = "labfhir", mixinStandardHelpOptions = true, version = "labfhir 0.1.0",
-        subcommands = {ConvertCommand.class},
+        subcommands = {ConvertCommand.class, ConceptMapCommand.class},
         description = "Wandelt Laborbefunde in FHIR-Bundles nach dem HL7 Europe Laboratory Report IG um.")
 public class Main implements Runnable {
 
