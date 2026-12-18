@@ -15,3 +15,20 @@ ng/dL;ng/dL;equivalent;
 s;s;equivalent;
 /µL;/uL;equivalent;
 Vol%;mL/dL;converted;Volumenprozent entspricht mL pro 100 mL, Zahlenwert unveraendert
+# MOLIS (Zentrallabor)
+G/L;10*9/L;equivalent;G steht fuer Giga (10^9), in UCUM waere G das Gauss
+T/L;10*12/L;equivalent;T steht fuer Tera (10^12), in UCUM waere T das Tesla
+U/L;U/L;equivalent;
+kU/L;kU/L;equivalent;
+fL;fL;equivalent;
+pg;pg;equivalent;
+g/L;g/L;equivalent;
+ng/L;ng/L;equivalent;
+pg/mL;pg/mL;equivalent;
+mg/g;mg/g;equivalent;
+nmol/L;nmol/L;equivalent;
+µg/mL;ug/mL;equivalent;
+µg/dL;ug/dL;equivalent;
+µg/L;ug/L;equivalent;
+µIU/mL;u[IU]/mL;equivalent;
+mL/min/1,73m²;mL/min/{1.73_m2};equivalent;auf 1,73 m2 Koerperoberflaeche bezogen, in UCUM als Annotation

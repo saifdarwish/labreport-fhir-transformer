@@ -1,4 +1,4 @@
-package at.darwish.labfhir.adapter.lx;
+package at.darwish.labfhir.core.parse;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -15,14 +15,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Small DOM helpers. Parsing is hardened against external entities.
+ * Small DOM helpers shared by the XML-based adapters. Parsing is hardened against external entities.
  */
-final class Xml {
+public final class Xml {
 
     private Xml() {
     }
 
-    static Document parse(InputStream in) throws IOException, SAXException {
+    public static Document parse(InputStream in) throws IOException, SAXException {
         try {
             DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
             f.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
@@ -38,7 +38,7 @@ final class Xml {
     }
 
     /** First direct child element with the given name, or {@code null}. */
-    static Element child(Element parent, String name) {
+    public static Element child(Element parent, String name) {
         if (parent == null) {
             return null;
         }
@@ -51,7 +51,7 @@ final class Xml {
     }
 
     /** Follows a path of direct child elements, e.g. {@code path(e, "test", "test_code")}. */
-    static Element path(Element start, String... names) {
+    public static Element path(Element start, String... names) {
         Element current = start;
         for (String name : names) {
             current = child(current, name);
@@ -63,7 +63,7 @@ final class Xml {
     }
 
     /** Trimmed text of the element at the path, or {@code null} if missing or empty. */
-    static String text(Element start, String... names) {
+    public static String text(Element start, String... names) {
         Element e = path(start, names);
         if (e == null) {
             return null;
@@ -75,7 +75,7 @@ final class Xml {
     /**
      * Text content where line-break elements become spaces and whitespace is collapsed.
      */
-    static String flatText(Element e) {
+    public static String flatText(Element e) {
         StringBuilder sb = new StringBuilder();
         for (Node n = e.getFirstChild(); n != null; n = n.getNextSibling()) {
             if (n.getNodeType() == Node.TEXT_NODE || n.getNodeType() == Node.CDATA_SECTION_NODE) {
@@ -88,7 +88,7 @@ final class Xml {
     }
 
     /** Direct child elements with the given name, in document order. */
-    static List<Element> children(Element parent, String name) {
+    public static List<Element> children(Element parent, String name) {
         List<Element> result = new ArrayList<>();
         if (parent == null) {
             return result;
@@ -102,7 +102,7 @@ final class Xml {
     }
 
     /** All descendant elements with the given name, in document order. */
-    static List<Element> descendants(Element root, String name) {
+    public static List<Element> descendants(Element root, String name) {
         NodeList list = root.getElementsByTagName(name);
         List<Element> result = new ArrayList<>(list.getLength());
         for (int i = 0; i < list.getLength(); i++) {
@@ -112,7 +112,7 @@ final class Xml {
     }
 
     /** Nearest ancestor with the given name, or {@code null}. */
-    static Element ancestor(Element e, String name) {
+    public static Element ancestor(Element e, String name) {
         Node n = e.getParentNode();
         while (n instanceof Element a) {
             if (name.equals(a.getTagName())) {

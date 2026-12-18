@@ -3,3 +3,5 @@
 keyword;loinc;display;display_de
 Blutgas;18767-4;Blood gas studies (set);Blutgasanalyse
 Chemie;18719-5;Chemistry studies (set);Klinische Chemie
+Haematologie;18723-7;Hematology studies (set);Hämatologie
+Gerinnung;18720-3;Coagulation studies (set);Gerinnungsdiagnostik

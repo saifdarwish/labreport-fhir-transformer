@@ -10,3 +10,8 @@ HB_K;119297000;Blood specimen
 V;122555007;Venous blood specimen
 A;122552005;Arterial blood specimen
 HB_A;119297000;Blood specimen
+# MOLIS-Materialcodes (Zentrallabor)
+E;445295009;Blood specimen with EDTA
+S;119364003;Serum specimen
+U;122575003;Urine specimen
+CIT;1351816006;Whole blood specimen with citrate

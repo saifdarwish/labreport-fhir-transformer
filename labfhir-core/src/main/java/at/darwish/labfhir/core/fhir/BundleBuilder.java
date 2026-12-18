@@ -326,6 +326,11 @@ public final class BundleBuilder {
                 // the EU profile requires effective[x]; the collection time is the clinically relevant time
                 o.setEffective(dateTime(collected));
                 log.add(scope, "effective", Outcome.LOSSY, "keine Messzeit in der Quelle, Abnahmezeit der Probe verwendet");
+            } else if (report.receivedAt() != null) {
+                // last resort: the time the order arrived in the laboratory, which follows the collection
+                o.setEffective(dateTime(report.receivedAt()));
+                log.add(scope, "effective", Outcome.LOSSY,
+                        "keine Mess- und keine Abnahmezeit in der Quelle, Eingangszeit im Labor verwendet");
             } else {
                 log.add(scope, "effective", Outcome.UNMAPPED, "keine Messzeit und keine Abnahmezeit in der Quelle");
             }
@@ -403,6 +408,7 @@ public final class BundleBuilder {
                     String code = switch (a.reason()) {
                         case ERROR -> "error";
                         case NOT_PERFORMED -> "not-performed";
+                        case PENDING -> "temp-unknown";
                         case UNKNOWN, EMPTY -> "unknown";
                     };
                     o.setDataAbsentReason(new CodeableConcept(new Coding(EuLab.DATA_ABSENT_REASON, code, null))

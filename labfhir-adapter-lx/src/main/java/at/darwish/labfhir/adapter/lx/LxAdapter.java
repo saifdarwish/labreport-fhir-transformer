@@ -16,6 +16,7 @@ import at.darwish.labfhir.core.model.ResultValue;
 import at.darwish.labfhir.core.model.Specimen;
 import at.darwish.labfhir.core.parse.ResultValueParser;
 import at.darwish.labfhir.core.parse.SourceTimes;
+import at.darwish.labfhir.core.parse.Xml;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.xml.sax.SAXException;

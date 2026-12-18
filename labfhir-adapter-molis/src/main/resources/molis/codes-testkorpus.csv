@@ -1,0 +1,92 @@
+# Lokaler MOLIS-Analysecode (Block-ID) -> LOINC 2.83; Auswahl nach der WIGEV-LOINC-Goldliste 2.22, jeder Code gegen tx.fhir.org geprueft.
+# Enthaelt nur die Codes des Testkorpus (Haematologie und klinische Chemie aus anonymisierten Befunden).
+# Andere Fachbereiche (Gerinnung, Immunologie, Hormone) sind ausserhalb des Scopes und werden als nicht abgebildet protokolliert.
+# Spalten wie in der LX-Tabelle; local_code = Block-ID, Material steckt im Code (Serum, EDTA-Blut, Urin).
+local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;equivalence;default_ucum;comment
+;RBC;;;26453-1;Erythrocytes [#/volume] in Blood;Erythrozyten;equivalent;;
+;HGB;;;718-7;Hemoglobin [Mass/volume] in Blood;Hämoglobin;equivalent;;
+;HCT;;;20570-8;Hematocrit [Volume Fraction] of Blood by calculation;Hämatokrit;equivalent;;LOINC nennt Berechnung, das Messverfahren des Analysators ist in der Quelle nicht angegeben
+;MCV;;;30428-7;MCV [Entitic mean volume] in Red Blood Cells;MCV (mittleres Zellvolumen);equivalent;;
+;MCH;;;28539-5;MCH [Entitic mass];MCH (mittleres zelluläres Hämoglobin);equivalent;;
+;MCHC;;;28540-3;MCHC [Entitic Mass/volume] in Red Blood Cells;MCHC (mittlere zelluläre Hämoglobinkonzentration);equivalent;;
+;RDW;;;30385-9;Erythrocyte [DistWidth] in Blood;RDW (Erythrozytenverteilungsbreite) -CV;equivalent;;
+;PLT;;;777-3;Platelets [#/volume] in Blood by Automated count;Thrombozyten /Blut;equivalent;;
+;MPV;;;32623-1;Platelet [Entitic mean volume] in Blood by Automated count;MPV (Mittleres Thrombozytenvolumen);equivalent;;
+;WBC;;;26464-8;Leukocytes [#/volume] in Blood;Leukozyten;equivalent;;
+;NEU;;;26499-4;Neutrophils [#/volume] in Blood;Neutrophile Granulozyten abs.;equivalent;;
+;NEUR;;;26511-6;Neutrophils/Leukocytes in Blood;Neutrophile Granulozyten rel.;equivalent;;
+;LYM;;;26474-7;Lymphocytes [#/volume] in Blood;Lymphozyten abs.;equivalent;;
+;LYMR;;;26478-8;Lymphocytes/Leukocytes in Blood;Lymphozyten rel.;equivalent;;
+;MONO;;;26484-6;Monocytes [#/volume] in Blood;Monozyten abs.;equivalent;;
+;MONOR;;;26485-3;Monocytes/Leukocytes in Blood;Monozyten rel.;equivalent;;
+;EOS;;;26449-9;Eosinophils [#/volume] in Blood;Eosinophile Granulozyten abs.;equivalent;;
+;EOSR;;;26450-7;Eosinophils/Leukocytes in Blood;Eosinophile Granulozyten rel.;equivalent;;
+;BASO;;;26444-0;Basophils [#/volume] in Blood;Basophile Granulozyten abs.;equivalent;;
+;BASOR;;;30180-4;Basophils/Leukocytes in Blood;Basophile Granulozyten rel.;equivalent;;
+;IG;;;51584-1;Immature granulocytes [#/volume] in Blood;Granulozyten, unreife abs.;equivalent;;
+;IGR;;;71695-1;Immature granulocytes/Leukocytes in Blood by Automated count;Granulozyten unreif relativ;equivalent;;
+;NA;;;2951-2;Sodium [Moles/volume] in Serum or Plasma;Natrium;equivalent;;
+;K;;;2823-3;Potassium [Moles/volume] in Serum or Plasma;Kalium;equivalent;;
+;CL;;;2075-0;Chloride [Moles/volume] in Serum or Plasma;Chlorid;equivalent;;
+;CA;;;2000-8;Calcium [Moles/volume] in Serum or Plasma;Calcium;equivalent;;
+;KREA;;;2160-0;Creatinine [Mass/volume] in Serum or Plasma;Kreatinin;equivalent;;
+;BUN;;;3094-0;Urea nitrogen [Mass/volume] in Serum or Plasma;BUN;equivalent;;
+;HAIND;;;46424-8;Hemolysis interference index of Serum or Plasma;Hämolysegrad Serumröhrchen;equivalent;1;
+;ASAT;;;1920-8;Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma;ASAT (GOT);equivalent;;
+;ALAT;;;1742-6;Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma;ALAT (GPT);equivalent;;
+;LDH;;;2532-0;Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma;LDH;equivalent;;LOINC-Status DISCOURAGED (methodenspezifische Codes empfohlen), Goldliste 2.22 führt diesen Code
+;CK;;;2157-6;Creatine kinase [Enzymatic activity/volume] in Serum or Plasma;CK;equivalent;;
+;GLU;;;2345-7;Glucose [Mass/volume] in Serum or Plasma;Glucose;equivalent;;
+;PHOS;;;14879-1;Phosphate [Moles/volume] in Serum or Plasma;Phosphat;equivalent;;
+;MG;;;2601-3;Magnesium [Moles/volume] in Serum or Plasma;Magnesium;equivalent;;
+;HS;;;3084-1;Urate [Mass/volume] in Serum or Plasma;Harnsäure;equivalent;;
+;GBIL;;;1975-2;Bilirubin.total [Mass/volume] in Serum or Plasma;Bilirubin;equivalent;;
+;TP;;;2885-2;Protein [Mass/volume] in Serum or Plasma;Totalprotein;equivalent;;
+;ALB;;;1751-7;Albumin [Mass/volume] in Serum or Plasma;Albumin;equivalent;;
+;AMY;;;1798-8;Amylase [Enzymatic activity/volume] in Serum or Plasma;Alpha-Amylase;equivalent;;
+;LIP;;;3040-3;Lipase [Enzymatic activity/volume] in Serum or Plasma;Lipase;equivalent;;
+;CHE;;;2098-2;Cholinesterase [Enzymatic activity/volume] in Serum or Plasma;Cholinesterase;equivalent;;
+;AP;;;6768-6;Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma;Alkalische Phosphatase (AP);equivalent;;
+;GGT;;;2324-2;Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma;Gamma-GT;equivalent;;
+;TNT;;;67151-1;Troponin T.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method;Troponin T high sensitive;equivalent;;
+;BNP;;;33762-6;Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma;NT-pro-BNP (B-type natriuretic peptide);equivalent;;
+;TRIG;;;2571-8;Triglyceride [Mass/volume] in Serum or Plasma;Triglyceride;equivalent;;
+;CKMB;;;32673-6;Creatine kinase.MB [Enzymatic activity/volume] in Serum or Plasma;CK-MB;equivalent;;
+;CKMBR;;;20569-0;Creatine kinase.MB/Creatine kinase.total in Serum or Plasma;CK-MB rel.;equivalent;;
+;CAALB;;;29265-6;Calcium [Moles/volume] corrected for albumin in Serum or Plasma;Calcium albuminkorrigiert;equivalent;;berechneter Wert (Material in der Quelle: 0)
+;FE;;;2498-4;Iron [Mass/volume] in Serum or Plasma;Eisen;equivalent;;
+;DBIL;;;1968-7;Bilirubin.direct [Mass/volume] in Serum or Plasma;Bilirubin, direktes;equivalent;;
+;IBIL;;;1971-1;Bilirubin.indirect [Mass/volume] in Serum or Plasma;Bilirubin, indirektes;equivalent;;
+;PAMY;;;1805-1;Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma;Pankreas-Amylase;equivalent;;
+;CHOL;;;2093-3;Cholesterol [Mass/volume] in Serum or Plasma;Cholesterin;equivalent;;
+;HDL;;;2085-9;Cholesterol in HDL [Mass/volume] in Serum or Plasma;HDL-Cholesterin;equivalent;;
+;CHOHDQ;;;9830-1;Cholesterol.total/Cholesterol in HDL [Mass Ratio] in Serum or Plasma;Cholesterin/HDL-Cholesterin-Ratio;equivalent;{ratio};berechneter Wert (Material in der Quelle: 0)
+;LDL;;;13457-7;Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation;LDL-Cholesterin berechnet;equivalent;;
+;ALPA1;;;1869-7;Apolipoprotein A-I [Mass/volume] in Serum or Plasma;Apolipoprotein A1;equivalent;;
+;ALPAB;;;1884-6;Apolipoprotein B [Mass/volume] in Serum or Plasma;Apolipoprotein B;equivalent;;
+;LPA2;;;43583-4;Lipoprotein a [Moles/volume] in Serum or Plasma;Lipoprotein (a);equivalent;;
+;GFR;;;33914-3;Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M;Glomeruläre Filtrationsrate /1.7m2 KO (MDRD);equivalent;mL/min/{1.73_m2};LOINC-Status DISCOURAGED, Goldliste 2.22 führt diesen Code für MDRD
+;NAU;;;2955-3;Sodium [Moles/volume] in Urine;Natrium /Urin;equivalent;;
+;KU;;;2828-2;Potassium [Moles/volume] in Urine;Kalium /Urin;equivalent;;
+;CAU;;;2004-0;Calcium [Moles/volume] in Urine;Calcium /Urin;equivalent;;
+;CLU;;;2078-4;Chloride [Moles/volume] in Urine;Chlorid /Urin;equivalent;;
+;PHOSU;;;13539-2;Phosphate [Moles/volume] in Urine;Phosphat /Urin;equivalent;;
+;KREAU;;;2161-8;Creatinine [Mass/volume] in Urine;Kreatinin /Urin;equivalent;;
+;BUU;;;3092-4;Urea [Mass/volume] in Urine;Harnstoff /Urin;equivalent;;
+;AMYU;;;1799-6;Amylase [Enzymatic activity/volume] in Urine;Alpha-Amylase /Urin;equivalent;;
+;GLUU;;;2350-7;Glucose [Mass/volume] in Urine;Glucose /Urin;equivalent;;
+;TPU;;;2888-6;Protein [Mass/volume] in Urine;Totalprotein /Urin;equivalent;;
+;PKUQ;;;2890-2;Protein/Creatinine [Mass Ratio] in Urine;Totalprotein/Kreatinin-Ratio /U;equivalent;;
+;MALBU;;;14957-5;Microalbumin [Mass/volume] in Urine;Albumin /Urin;equivalent;;
+;AKUQ;;;14959-1;Microalbumin/Creatinine [Mass Ratio] in Urine;Mikroalbumin/Kreatinin-Ratio /Urin;equivalent;;
+;HSU;;;3086-6;Urate [Mass/volume] in Urine;Harnsäure /Urin;equivalent;;
+;FIB;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
+;TPZ;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
+;INR;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
+;APTT;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
+;DDQ;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
+;CRP;;;;;;unmatched;;ausserhalb des Scopes (Immunologie, E-34)
+;TRF;;;;;;unmatched;;ausserhalb des Scopes (Immunologie, E-34)
+;TRFS;;;;;;unmatched;;ausserhalb des Scopes (Immunologie, E-34)
+;FERR;;;;;;unmatched;;ausserhalb des Scopes (Immunologie, E-34)
+;TSH;;;;;;unmatched;;ausserhalb des Scopes (Hormone, E-34)
