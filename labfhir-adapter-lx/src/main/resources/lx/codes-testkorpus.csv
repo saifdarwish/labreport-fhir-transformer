@@ -1,5 +1,5 @@
 # Lokaler Code -> Zielcode (LOINC 2.83 bzw. ELGA_LaborparameterErgaenzung 1.8.0, geprueft gegen tx.fhir.org bzw. TermGit)
-# Enthaelt nur die Codes der synthetischen Testbefunde und der LX-Testdatensaetze (Testpatienten).
+# Enthaelt nur die Codes des Testkorpus: synthetische Testbefunde, LX-Testdatensaetze (Testpatienten) und anonymisierte Befunde (lokal, nicht im Repo).
 # Suche: zuerst nach local_variant (Analysecode, enthaelt Material und Geraet), dann nach local_code + material, dann nach local_code.
 # system: leer = LOINC, ELGA = ELGA_LaborparameterErgaenzung
 # loinc_display_de: deutsche Anzeige aus LOINC (oesterreichische Variante de-AT, sonst de-DE)
@@ -121,3 +121,78 @@ LAKTA;LAKT;;;2518-9;Lactate [Moles/volume] in Arterial blood;Laktat arteriell;eq
 LAKTV;LAKT;;;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;equivalent;;
 O2KA;O2K;;;59274-1;Oxygen content in Arterial blood by calculation;O2 Gehalt arteriell;equivalent;;
 O2KV;O2K;;;60841-4;Oxygen content in Venous blood by calculation;tO2 venös;equivalent;;
+# Ergaenzung 19.12.: Codes aus den anonymisierten Produktivbefunden (Abbott-Varianten ...ABB, Material unbestimmt ...X, Harnstreifen ...UROR, ACT)
+PHA;PH_BGA;;;2744-1;pH of Arterial blood;pH arteriell;equivalent;[pH];
+PHAABB;PH_BGA;;;2744-1;pH of Arterial blood;pH arteriell;equivalent;[pH];
+PCO2AAB;PCO2;;;2019-8;Carbon dioxide [Partial pressure] in Arterial blood;pCO2 arteriell;equivalent;;
+PO2AABB;PO2;;;2703-7;Oxygen [Partial pressure] in Arterial blood;pO2 arteriell;equivalent;;
+SO2AABB;SO2;;;2708-6;Oxygen saturation in Arterial blood;O2-Sättigung arteriell;equivalent;;
+BEBAABB;BEB;;;1925-7;Base excess in Arterial blood by calculation;Base excess arteriell;equivalent;;
+CAIONAABB;CAION_BGA;;;34581-9;Calcium.ionized [Moles/volume] in Arterial blood;Calcium ionisiert arteriell;equivalent;;
+GLUAABB;GLU_BGA;;;41651-1;Glucose [Mass/volume] in Arterial blood;Glucose arteriell;equivalent;;
+HCTAABB;HCT_BGA;;;32354-3;Hematocrit [Volume Fraction] of Arterial blood by calculation;Hämatokrit arteriell;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geräts ist in der Quelle nicht angegeben
+KAABB;K_BGA;;;32713-0;Potassium [Moles/volume] in Arterial blood;Kalium arteriell;equivalent;;
+LAKTAABB;LAKT_BGA;;;2518-9;Lactate [Moles/volume] in Arterial blood;Laktat arteriell;equivalent;;
+NAAABB;NA_BGA;;;32717-1;Sodium [Moles/volume] in Arterial blood;Natrium arteriell;equivalent;;
+PO2AAA;PO2AA;;;19991-9;Alveolar-arterial oxygen Partial pressure difference;Alveolo-arterielle Differenz für O2;equivalent;;LOINC ohne Materialangabe, Differenz alveolär-arteriell
+ACTKAABB;ACTK_BGA;;;80659-6;Activated clotting time (ACT) of Blood induced by Kaolin;Activated clotting time (ACT) of Blood induced by Kaolin;wider;;kein LOINC für arterielles Blut, Material geht verloren, keine deutsche LOINC-Anzeige (de-AT, de-DE), englische Anzeige übernommen
+PHK;PH_BGA;;;2745-8;pH of Capillary blood;pH Kapillarblut;equivalent;[pH];
+PHKABB;PH_BGA;;;2745-8;pH of Capillary blood;pH Kapillarblut;equivalent;[pH];
+PCOKABB;PCO2;;;2020-6;Carbon dioxide [Partial pressure] in Capillary blood;pCO2 Kapillarblut;equivalent;;
+PO2KABB;PO2;;;2704-5;Oxygen [Partial pressure] in Capillary blood;PO2 Kapillarblut;equivalent;;
+SO2KABB;SO2;;;2709-4;Oxygen saturation in Capillary blood;O2-Sättigung Kapillarblut;equivalent;;
+BEBKABB;BEB;;;1926-5;Base excess in Capillary blood by calculation;Base excess Kapillarblut;equivalent;;
+CAIONKABB;CAION_BGA;;;41644-6;Calcium.ionized [Moles/volume] in Capillary blood;Calcium ionisiert Kapillarblut;equivalent;;
+GLUKABB;GLU_BGA;;;32016-8;Glucose [Mass/volume] in Capillary blood;Glucose Kapillarblut;equivalent;;
+HCTKABB;HCT_BGA;;;42908-4;Hematocrit [Volume Fraction] of Capillary blood by calculation;Hämatokrit Kapillarblut;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geräts ist in der Quelle nicht angegeben
+KKABB;K_BGA;;;39790-1;Potassium [Moles/volume] in Capillary blood;Kalium Kapillarblut;equivalent;;
+LAKTKABB;LAKT_BGA;;;19239-3;Lactate [Moles/volume] in Capillary blood;Laktat Blut Kapillarblut;equivalent;;
+NAKABB;NA_BGA;;;39792-7;Sodium [Moles/volume] in Capillary blood;Natrium Kapillarblut;equivalent;;
+COHBK;COHB;;;2031-3;Carboxyhemoglobin/Hemoglobin.total in Capillary blood;Carboxyhämoglobin kapillär;equivalent;;
+PO2AAK;PO2AA;;;19991-9;Alveolar-arterial oxygen Partial pressure difference;Alveolo-arterielle Differenz für O2;equivalent;;LOINC ohne Materialangabe, Differenz alveolär-arteriell aus kapillärer Probe
+PBICV;PBIC;;;14627-4;Bicarbonate [Moles/volume] in Venous blood;Bikarbonat venös;equivalent;;
+SO2VABB;SO2;;;2711-0;Oxygen saturation in Venous blood;O2-Sättigung venös;equivalent;;
+PHX;PH_BGA;;;11558-4;pH of Blood;pH Blut;equivalent;[pH];Material in der Quelle nicht angegeben (Blut)
+PHXABB;PH_BGA;;;11558-4;pH of Blood;pH Blut;equivalent;[pH];Material in der Quelle nicht angegeben (Blut)
+PCO2X;PCO2;;;11557-6;Carbon dioxide [Partial pressure] in Blood;pCO2 /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+PCOXABB;PCO2;;;11557-6;Carbon dioxide [Partial pressure] in Blood;pCO2 /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+PO2X;PO2;;;11556-8;Oxygen [Partial pressure] in Blood;pO2 /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+PO2XABB;PO2;;;11556-8;Oxygen [Partial pressure] in Blood;pO2 /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+SO2X;SO2;;;20564-1;Oxygen saturation in Blood;O2-Sättigung gem. /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+SO2XABB;SO2;;;20564-1;Oxygen saturation in Blood;O2-Sättigung gem. /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+BEBX;BEB;;;11555-0;Base excess in Blood by calculation;Base excess /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+BEBXABB;BEB;;;11555-0;Base excess in Blood by calculation;Base excess /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+BICX;BIC;;;112915-4;Bicarbonate [Moles/volume] standard in Blood;Bicarbonate [Moles/volume] standard in Blood;equivalent;;Material in der Quelle nicht angegeben (Blut), keine deutsche LOINC-Anzeige (de-AT, de-DE), englische Anzeige übernommen
+CAIONX;CAION_BGA;;;1994-3;Calcium.ionized [Moles/volume] in Blood;Calcium ionisiert/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+CAIONXABB;CAION_BGA;;;1994-3;Calcium.ionized [Moles/volume] in Blood;Calcium ionisiert/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+CLX;CL_BGA;;;2069-3;Chloride [Moles/volume] in Blood;Chlorid /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+COHBX;COHB;;;20563-3;Carboxyhemoglobin/Hemoglobin.total in Blood;CO-Hämoglobin;equivalent;;Material in der Quelle nicht angegeben (Blut)
+GLUX;GLU_BGA;;;2339-0;Glucose [Mass/volume] in Blood;Glucose /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+GLUXABB;GLU_BGA;;;2339-0;Glucose [Mass/volume] in Blood;Glucose /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+HCTX;HCT_BGA;;;20570-8;Hematocrit [Volume Fraction] of Blood by calculation;Hämatokrit;equivalent;;Material in der Quelle nicht angegeben (Blut)
+HCTXABB;HCT_BGA;;;20570-8;Hematocrit [Volume Fraction] of Blood by calculation;Hämatokrit;equivalent;;Material in der Quelle nicht angegeben (Blut)
+HHBX;HHB;;;4536-9;Deoxyhemoglobin/Hemoglobin.total in Blood;Deoxyhämoglobin /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+KX;K_BGA;;;6298-4;Potassium [Moles/volume] in Blood;Kalium/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+KXABB;K_BGA;;;6298-4;Potassium [Moles/volume] in Blood;Kalium/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+LAKTX;LAKT_BGA;;;32693-4;Lactate [Moles/volume] in Blood;Laktat /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+LAKTXABB;LAKT_BGA;;;32693-4;Lactate [Moles/volume] in Blood;Laktat /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+METHBX;METHB;;;2614-6;Methemoglobin/Hemoglobin.total in Blood;Methämoglobin;equivalent;;Material in der Quelle nicht angegeben (Blut)
+NAX;NA_BGA;;;2947-0;Sodium [Moles/volume] in Blood;Natrium/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+NAXABB;NA_BGA;;;2947-0;Sodium [Moles/volume] in Blood;Natrium/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+O2HBX;O2HB;;;11559-2;Fractional oxyhemoglobin in Blood;Oxyhämoglobin /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+O2KX;O2K;;;57800-5;Oxygen content in Blood by calculation;Sauerstoffgehalt in Blut mittels Berechnung;equivalent;;Material in der Quelle nicht angegeben (Blut)
+P50X;P50;;;65343-6;Oxygen [Partial pressure] saturation adjusted to 0.5 in Blood;Oxygen [Partial pressure] saturation adjusted to 0.5 in Blood;equivalent;;Material in der Quelle nicht angegeben (Blut), keine deutsche LOINC-Anzeige (de-AT, de-DE), englische Anzeige übernommen
+PCO2TX;PCO2T;;;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;pCO2 temperaturkorrigiert /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+PHTX;PHT;;;49701-6;pH of Blood adjusted to patient's actual temperature;pH temperaturkorrigiert /Blut;equivalent;[pH];Material in der Quelle nicht angegeben (Blut)
+PO2TX;PO2T;;;19254-2;Oxygen [Partial pressure] adjusted to patient's actual temperature in Blood;pO2 temperaturkorrigiert /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+THBX;THB;;;55782-7;Hemoglobin [Mass/volume] in Blood by Oximetry;Hämoglobin /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+BILUROR;BILU_UST;;;20505-4;Bilirubin.total [Mass/volume] in Urine by Test strip;Bilirubin /Urin Teststreifen;equivalent;;
+ERYUROR;ERYU_UST;;;20409-9;Erythrocytes [#/volume] in Urine by Test strip;Erythrozyten /Urin Teststreifen;equivalent;;
+GLUUROR;GLUU_UST;;;5792-7;Glucose [Mass/volume] in Urine by Test strip;Glucose /Urin Teststreifen;equivalent;;
+KETUROR;KETU_UST;;;5797-6;Ketones [Mass/volume] in Urine by Test strip;Keton /Urin Teststreifen;equivalent;;
+LEUUROR;LEUU_UST;;;20408-1;Leukocytes [#/volume] in Urine by Test strip;Leukozyten /Urin Teststreifen;equivalent;;
+NITUROR;NITU_UST;;;5802-4;Nitrite [Presence] in Urine by Test strip;Nitrit /Urin qual. Teststreifen;equivalent;;
+PHUROR;PHU_UST;;;5803-2;pH of Urine by Test strip;pH /Urin Teststreifen;equivalent;[pH];
+PROTUROR;PROTU_UST;;;5804-0;Protein [Mass/volume] in Urine by Test strip;Totalprotein /Urin Teststreifen;equivalent;;
+SGUROR;SGU_UST;;;5811-5;Specific gravity of Urine by Test strip;Spezifisches Gewicht /Urin Teststreifen;equivalent;1;
+UBILUROR;UBILU_UST;;;20405-7;Urobilinogen [Mass/volume] in Urine by Test strip;Urobilinogen /Urin Teststreifen;equivalent;;
