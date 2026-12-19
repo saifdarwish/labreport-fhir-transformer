@@ -57,9 +57,11 @@ class LxCodeTableTest {
     @Test
     void analysisCodeDecidesMaterial() {
         CodeMapper codes = CodeMapper.fromResource(TABLE);
-        assertThat(codes.lookup("BEBA", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("1925-7");
-        assertThat(codes.lookup("BEBK", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("1926-5");
-        assertThat(codes.lookup("BEBV", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("1927-3");
+        assertThat(codes.lookup("BEBA", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("19235-1");
+        assertThat(codes.lookup("BEBK", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("19236-9");
+        assertThat(codes.lookup("BEBV", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("19237-7");
+        // the Abbott device reports the actual base excess (whole blood)
+        assertThat(codes.lookup("BEBVABB", "BEB", null)).get().extracting(CodeMapper.Mapping::loinc).isEqualTo("1927-3");
         assertThat(codes.lookup("PHVABB", "PH_BGA", null)).get().satisfies(m -> {
             assertThat(m.loinc()).isEqualTo("2746-6");
             assertThat(m.defaultUcum()).isEqualTo("[pH]");

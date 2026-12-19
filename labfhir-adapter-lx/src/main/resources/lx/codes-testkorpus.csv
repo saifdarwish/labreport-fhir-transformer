@@ -59,8 +59,8 @@ LAKTVABB;LAKT_BGA;;;2519-7;Lactate [Moles/volume] in Venous blood;Laktat venös;
 KREA;KREA;;;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
 KREATVABB;KREA_BGA;;;38483-4;Creatinine [Mass/volume] in Blood;Kreatinin /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
 BEV;BEV;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;
-BEBV;BEB;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;
-BEBVABB;BEB;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;
+BEBV;BEB;;;19237-7;Base excess standard in Venous blood by calculation;Base excess standard kalkuliert venös;equivalent;;cBase(Ecf) ist der Standard-Basenueberschuss (GC-062)
+BEBVABB;BEB;;;1927-3;Base excess in Venous blood by calculation;Base excess venös;equivalent;;Bezeichnung BE Vollblut, aktueller Basenueberschuss (GC-062)
 BICV;BIC;;;19232-8;Bicarbonate [Moles/volume] standard in Venous blood;Bikarbonat Standard BV;equivalent;;
 HCO3V;HCO3V;;;19232-8;Bicarbonate [Moles/volume] standard in Venous blood;Bikarbonat Standard BV;equivalent;;
 AGAPV;AGAP;;;73578-7;Anion gap in Venous blood by Calculated.4Ions;Anionenlücke (4 Parameter) venös;equivalent;;
@@ -70,7 +70,7 @@ PHTV;PHT;;;49701-6;pH of Blood adjusted to patient's actual temperature;pH tempe
 PCO2TV;PCO2T;;;34705-4;Carbon dioxide [Partial pressure] adjusted to patient's actual temperature in Blood;pCO2 temperaturkorrigiert /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
 PO2TV;PO2T;;;19254-2;Oxygen [Partial pressure] adjusted to patient's actual temperature in Blood;pO2 temperaturkorrigiert /Blut;wider;;kein LOINC für venöses Blut, Material geht verloren
 FIO2;FIO2;;;3150-0;Inhaled oxygen concentration;O2 Konzentration inhaliert;equivalent;;Messbedingung, kein Laborwert
-BEBA;BEB;;;1925-7;Base excess in Arterial blood by calculation;Base excess arteriell;equivalent;;
+BEBA;BEB;;;19235-1;Base excess standard in Arterial blood by calculation;Standard Base excess kalkuliert arteriell;equivalent;;cBase(Ecf) ist der Standard-Basenueberschuss (GC-062)
 BICA;BIC;;;19230-2;Bicarbonate [Moles/volume] standard in Arterial blood;Bikarbonat Standard BA;equivalent;;
 PBICA;PBIC;;;1960-4;Bicarbonate [Moles/volume] in Arterial blood;Bikarbonat arteriell;equivalent;;
 CAIONA;CAION;;;34581-9;Calcium.ionized [Moles/volume] in Arterial blood;Calcium ionisiert arteriell;equivalent;;
@@ -86,7 +86,7 @@ PO2TA;PO2T;;;19255-9;Oxygen [Partial pressure] adjusted to patient's actual temp
 PO2AA;PO2AA;;;19991-9;Alveolar-arterial oxygen Partial pressure difference;Alveolo-arterielle Differenz für O2;equivalent;;LOINC ohne Materialangabe, Differenz alveolär-arteriell
 AGAPA;AGAP;;;73581-1;Anion gap in Arterial blood by Calculated.4Ions;Anionenlücke (4 Parameter) art.;equivalent;;
 AGAPK;AGAP;;;73580-3;Anion gap in Capillary blood by Calculated.4Ions;Anionenlücke (4 Parameter) Kapillarblut;equivalent;;
-BEBK;BEB;;;1926-5;Base excess in Capillary blood by calculation;Base excess Kapillarblut;equivalent;;
+BEBK;BEB;;;19236-9;Base excess standard in Capillary blood by calculation;Standard Base excess kalkuliert Kapillarblut;equivalent;;cBase(Ecf) ist der Standard-Basenueberschuss (GC-062)
 BICK;BIC;;;19231-0;Bicarbonate [Moles/volume] standard in Capillary blood;Bicarbonat Standard Kapillarblut;equivalent;;
 CAIONK;CAION;;;41644-6;Calcium.ionized [Moles/volume] in Capillary blood;Calcium ionisiert Kapillarblut;equivalent;;
 KK;K;;;39790-1;Potassium [Moles/volume] in Capillary blood;Kalium Kapillarblut;equivalent;;
@@ -127,7 +127,7 @@ PHAABB;PH_BGA;;;2744-1;pH of Arterial blood;pH arteriell;equivalent;[pH];
 PCO2AAB;PCO2;;;2019-8;Carbon dioxide [Partial pressure] in Arterial blood;pCO2 arteriell;equivalent;;
 PO2AABB;PO2;;;2703-7;Oxygen [Partial pressure] in Arterial blood;pO2 arteriell;equivalent;;
 SO2AABB;SO2;;;2708-6;Oxygen saturation in Arterial blood;O2-Sättigung arteriell;equivalent;;
-BEBAABB;BEB;;;1925-7;Base excess in Arterial blood by calculation;Base excess arteriell;equivalent;;
+BEBAABB;BEB;;;1925-7;Base excess in Arterial blood by calculation;Base excess arteriell;equivalent;;Bezeichnung BE Vollblut, aktueller Basenueberschuss (GC-062)
 CAIONAABB;CAION_BGA;;;34581-9;Calcium.ionized [Moles/volume] in Arterial blood;Calcium ionisiert arteriell;equivalent;;
 GLUAABB;GLU_BGA;;;41651-1;Glucose [Mass/volume] in Arterial blood;Glucose arteriell;equivalent;;
 HCTAABB;HCT_BGA;;;32354-3;Hematocrit [Volume Fraction] of Arterial blood by calculation;Hämatokrit arteriell;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geräts ist in der Quelle nicht angegeben
@@ -141,7 +141,7 @@ PHKABB;PH_BGA;;;2745-8;pH of Capillary blood;pH Kapillarblut;equivalent;[pH];
 PCOKABB;PCO2;;;2020-6;Carbon dioxide [Partial pressure] in Capillary blood;pCO2 Kapillarblut;equivalent;;
 PO2KABB;PO2;;;2704-5;Oxygen [Partial pressure] in Capillary blood;PO2 Kapillarblut;equivalent;;
 SO2KABB;SO2;;;2709-4;Oxygen saturation in Capillary blood;O2-Sättigung Kapillarblut;equivalent;;
-BEBKABB;BEB;;;1926-5;Base excess in Capillary blood by calculation;Base excess Kapillarblut;equivalent;;
+BEBKABB;BEB;;;1926-5;Base excess in Capillary blood by calculation;Base excess Kapillarblut;equivalent;;Bezeichnung BE Vollblut, aktueller Basenueberschuss (GC-062)
 CAIONKABB;CAION_BGA;;;41644-6;Calcium.ionized [Moles/volume] in Capillary blood;Calcium ionisiert Kapillarblut;equivalent;;
 GLUKABB;GLU_BGA;;;32016-8;Glucose [Mass/volume] in Capillary blood;Glucose Kapillarblut;equivalent;;
 HCTKABB;HCT_BGA;;;42908-4;Hematocrit [Volume Fraction] of Capillary blood by calculation;Hämatokrit Kapillarblut;equivalent;;LOINC nennt Berechnung, das Messverfahren des Geräts ist in der Quelle nicht angegeben
@@ -160,8 +160,8 @@ PO2X;PO2;;;11556-8;Oxygen [Partial pressure] in Blood;pO2 /Blut;equivalent;;Mate
 PO2XABB;PO2;;;11556-8;Oxygen [Partial pressure] in Blood;pO2 /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
 SO2X;SO2;;;20564-1;Oxygen saturation in Blood;O2-Sättigung gem. /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
 SO2XABB;SO2;;;20564-1;Oxygen saturation in Blood;O2-Sättigung gem. /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
-BEBX;BEB;;;11555-0;Base excess in Blood by calculation;Base excess /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
-BEBXABB;BEB;;;11555-0;Base excess in Blood by calculation;Base excess /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
+BEBX;BEB;;;11555-0;Base excess in Blood by calculation;Base excess /Blut;wider;;Material in der Quelle nicht angegeben (Blut), cBase(Ecf) ist der Standard-Basenueberschuss, dafuer hat LOINC keinen Code ohne Blutart (GC-062)
+BEBXABB;BEB;;;11555-0;Base excess in Blood by calculation;Base excess /Blut;equivalent;;Material in der Quelle nicht angegeben (Blut), Bezeichnung BE Vollblut, aktueller Basenueberschuss (GC-062)
 BICX;BIC;;;112915-4;Bicarbonate [Moles/volume] standard in Blood;Bicarbonate [Moles/volume] standard in Blood;equivalent;;Material in der Quelle nicht angegeben (Blut), keine deutsche LOINC-Anzeige (de-AT, de-DE), englische Anzeige übernommen
 CAIONX;CAION_BGA;;;1994-3;Calcium.ionized [Moles/volume] in Blood;Calcium ionisiert/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
 CAIONXABB;CAION_BGA;;;1994-3;Calcium.ionized [Moles/volume] in Blood;Calcium ionisiert/Blut;equivalent;;Material in der Quelle nicht angegeben (Blut)
