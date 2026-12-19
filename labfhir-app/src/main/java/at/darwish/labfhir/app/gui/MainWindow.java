@@ -6,6 +6,7 @@ import at.darwish.labfhir.core.fhir.TransformationLog;
 import at.darwish.labfhir.core.fhir.TransformationLog.Outcome;
 import at.darwish.labfhir.core.model.LabResult;
 import at.darwish.labfhir.core.report.HtmlReport;
+import at.darwish.labfhir.core.fhir.BundleBuilder;
 import at.darwish.labfhir.core.validation.FhirValidator;
 import at.darwish.labfhir.core.validation.ValidationResult;
 import com.formdev.flatlaf.FlatLightLaf;
@@ -167,6 +168,7 @@ public final class MainWindow extends JFrame {
         FlatLightLaf.setup();
         UIManager.put("Table.alternateRowColor", new Color(0xF7F8FA));
         UIManager.put("Table.showHorizontalLines", false);
+        UIManager.put("Table.cellMargins", new java.awt.Insets(2, 8, 2, 8));
         UIManager.put("TableHeader.font", UIManager.getFont("Label.font").deriveFont(Font.BOLD));
         UIManager.put("TabbedPane.showTabSeparators", false);
     }
@@ -442,6 +444,9 @@ public final class MainWindow extends JFrame {
         }
         String jar = PREFS.get(PREF_VALIDATOR, null);
         if (jar == null || !Files.exists(Path.of(jar))) {
+            jar = FhirValidator.bundledJar().map(Path::toString).orElse(null);
+        }
+        if (jar == null) {
             JOptionPane.showMessageDialog(this,
                     "Für die Validierung wird der HL7 FHIR Validator (validator_cli.jar) benötigt.\n"
                             + "Bitte im nächsten Schritt die Datei auswählen.",
@@ -822,11 +827,7 @@ public final class MainWindow extends JFrame {
             return o.getValueStringType().getValue();
         }
         if (o.hasDataAbsentReason()) {
-            return switch (o.getDataAbsentReason().getCodingFirstRep().getCode()) {
-                case "error" -> "kein Wert (Messfehler)";
-                case "not-performed" -> "kein Wert (nicht durchgeführt)";
-                default -> "kein Wert";
-            };
+            return BundleBuilder.absentText(o.getDataAbsentReason().getCodingFirstRep().getCode());
         }
         return "";
     }

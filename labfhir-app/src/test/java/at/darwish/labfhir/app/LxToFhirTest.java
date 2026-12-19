@@ -62,6 +62,25 @@ class LxToFhirTest {
     }
 
     @Test
+    void splitsJoinedRemarksIntoSeparateNotes() {
+        assertThat(resources(Observation.class)).flatMap(Observation::getNote)
+                .allSatisfy(n -> assertThat(n.getText()).doesNotContain(";"))
+                .extracting(n -> n.getText()).contains("Beispiel spectrum mismatch", "Trübung zu hoch");
+    }
+
+    @Test
+    void writesGermanNarrativeWithoutSourcePlaceholders() {
+        List<Observation> absent = resources(Observation.class).stream()
+                .filter(Observation::hasDataAbsentReason).toList();
+        assertThat(absent).isNotEmpty().allSatisfy(o -> {
+            assertThat(o.getDataAbsentReason().hasText()).isFalse();
+            assertThat(o.getText().getDivAsString()).contains("kein Wert (").doesNotContain("(error)");
+        });
+        assertThat(resources(Observation.class)).filteredOn(Observation::hasValueQuantity)
+                .allSatisfy(o -> assertThat(o.getText().getDivAsString()).doesNotContainPattern("\\d\\.\\d"));
+    }
+
+    @Test
     void producesDocumentBundleWithCompositionFirst() {
         Bundle b = output.bundle();
         assertThat(b.getType()).isEqualTo(Bundle.BundleType.DOCUMENT);

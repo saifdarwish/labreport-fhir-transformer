@@ -73,6 +73,16 @@ public final class BundleBuilder {
     public record Output(Bundle bundle, TransformationLog log) {
     }
 
+    /** German reading of a data-absent-reason code, as shown in narrative and user interface. */
+    public static String absentText(String code) {
+        return switch (code == null ? "" : code) {
+            case "error" -> "kein Wert (Messfehler)";
+            case "not-performed" -> "kein Wert (nicht durchgeführt)";
+            case "temp-unknown" -> "kein Wert (Ergebnis folgt)";
+            default -> "kein Wert";
+        };
+    }
+
     /** LOINC codes covered by the vital signs profiles of FHIR R4 that can occur in lab reports. */
     private static final java.util.Set<String> VITAL_SIGN_CODES = java.util.Set.of(
             "8310-5", "8867-4", "9279-1", "2708-6", "59408-5", "29463-7", "8302-2", "39156-5", "85354-9");
@@ -172,8 +182,12 @@ public final class BundleBuilder {
                 p.addIdentifier().setSystem(id.system()).setValue(id.value());
                 national |= id.system().endsWith("national-number");
             }
-            log.add("patient", "identifier", national ? Outcome.MAPPED : Outcome.LOSSY,
-                    national ? "nationale Kennung vorhanden" : "nur lokale Kennungen, keine nationale Kennung");
+            if (src.identifiers().isEmpty()) {
+                log.add("patient", "identifier", Outcome.UNMAPPED, "keine Patientenkennung in der Quelle");
+            } else {
+                log.add("patient", "identifier", national ? Outcome.MAPPED : Outcome.LOSSY,
+                        national ? "nationale Kennung vorhanden" : "nur lokale Kennungen, keine nationale Kennung");
+            }
             HumanName name = p.addName();
             if (src.familyName() != null) {
                 name.setFamily(src.familyName());
@@ -412,8 +426,11 @@ public final class BundleBuilder {
                         case PENDING -> "temp-unknown";
                         case UNKNOWN, EMPTY -> "unknown";
                     };
-                    o.setDataAbsentReason(new CodeableConcept(new Coding(EuLab.DATA_ABSENT_REASON, code, null))
-                            .setText(a.rawText()));
+                    CodeableConcept reason = new CodeableConcept(new Coding(EuLab.DATA_ABSENT_REASON, code, null));
+                    if (isMeaningful(a.rawText())) {
+                        reason.setText(a.rawText());
+                    }
+                    o.setDataAbsentReason(reason);
                     log.add(scope, "value", Outcome.LOSSY, "kein Wert (" + code + "), Quelle: " + a.rawText());
                     return null;
                 }
@@ -610,15 +627,25 @@ public final class BundleBuilder {
             if (o.hasValueQuantity()) {
                 Quantity q = o.getValueQuantity();
                 String cmp = q.hasComparator() ? q.getComparator().toCode() + " " : "";
-                return cmp + q.getValue().toPlainString() + (q.hasUnit() ? " " + q.getUnit() : "");
+                return cmp + decimalComma(q.getValue()) + (q.hasUnit() ? " " + q.getUnit() : "");
             }
             if (o.hasValueStringType()) {
                 return o.getValueStringType().getValue();
             }
             if (o.hasDataAbsentReason()) {
-                return "kein Wert (" + o.getDataAbsentReason().getCodingFirstRep().getCode() + ")";
+                return absentText(o.getDataAbsentReason().getCodingFirstRep().getCode());
             }
             return "";
+        }
+
+        /** Source text that says something, not only placeholder characters such as dots or dashes. */
+        private static boolean isMeaningful(String raw) {
+            return raw != null && raw.chars().anyMatch(Character::isLetterOrDigit);
+        }
+
+        /** German decimal separator for the narrative (language de-AT). */
+        private static String decimalComma(java.math.BigDecimal v) {
+            return v.toPlainString().replace('.', ',');
         }
 
         private void logReportLevel() {

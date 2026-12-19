@@ -210,7 +210,12 @@ public class LxAdapter implements SourceAdapter {
         List<String> comments = new ArrayList<>();
         String comment = Xml.text(e, "comment", "text");
         if (comment != null) {
-            comments.add(comment);
+            // LX joins several remarks of one result with a semicolon
+            for (String part : comment.split(";")) {
+                if (!part.isBlank()) {
+                    comments.add(part.strip());
+                }
+            }
         }
         String unit = firstNonNull(Xml.text(e, "unit_code"), Xml.text(e, "unit"));
         boolean textual = "T".equals(Xml.text(e, "result_type"));
