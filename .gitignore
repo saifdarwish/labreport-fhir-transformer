@@ -30,3 +30,6 @@ NOTIZEN*.md
 
 # Ausgaben des Stapellaufs
 /eval/ausgabe/
+
+# Ausgabe des Installationspakets
+/paket/ausgabe/

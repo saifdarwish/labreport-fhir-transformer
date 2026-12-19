@@ -80,6 +80,22 @@ mvn verify
 
 Danach liegt das ausführbare Programm unter `labfhir-app/target/labfhir-app-0.1.0-SNAPSHOT-all.jar`.
 
+### Installationspaket
+
+Das Skript `paket/paket.sh` baut einen Ordner `LabFHIR/`, der ohne installiertes Java läuft:
+Oberfläche (`LabFHIR.exe`), Kommandozeile (`labfhir-cli.exe`), eingebaute Java-Laufzeit und
+der HL7-Validator. Benötigt werden ein JDK 21 und die Datei `validator_cli.jar`:
+
+```
+JAVA_HOME=<jdk-21> VALIDATOR=<pfad>/validator_cli.jar paket/paket.sh
+```
+
+Im Paket findet die Oberfläche den Validator selbst; auf der Kommandozeile genügt `--validate`:
+
+```
+LabFHIR/labfhir-cli.exe convert -i befund.xml -o bundle.json --validate
+```
+
 ### Desktop-Oberfläche
 
 Ohne Argumente gestartet öffnet sich die Oberfläche:
@@ -100,7 +116,8 @@ Bundle gültig ist. Die Reiter enthalten:
 - **FHIR-Bundle (JSON)** und **Befund (XML)** mit Hervorhebung und Zeilennummern
 
 Bundle (Strg+S) und HTML-Bericht (Strg+Umschalt+S) lassen sich speichern. Für die
-Validierung wird beim ersten Mal nach dem Pfad zu `validator_cli.jar` gefragt.
+Validierung wird beim ersten Mal nach dem Pfad zu `validator_cli.jar` gefragt, außer im
+Installationspaket, das den Validator mitbringt.
 
 ### Kommandozeile
 

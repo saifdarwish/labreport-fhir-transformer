@@ -35,6 +35,9 @@ public class ConvertCommand implements Callable<Integer> {
     @Option(names = "--validator", description = "Pfad zu validator_cli.jar; ohne Angabe keine Validierung")
     Path validatorJar;
 
+    @Option(names = "--validate", description = "Mit dem mitgelieferten Validator validieren (Installationspaket)")
+    boolean validateBundled;
+
     @Option(names = "--tx", description = "Terminologieserver fuer die Validierung, z. B. https://tx.fhir.org")
     String terminologyServer;
 
@@ -68,6 +71,10 @@ public class ConvertCommand implements Callable<Integer> {
 
         ValidationResult validation = null;
         String mode = null;
+        if (validatorJar == null && validateBundled) {
+            validatorJar = FhirValidator.bundledJar().orElseThrow(() -> new IllegalStateException(
+                    "Kein mitgelieferter Validator gefunden; Pfad mit --validator angeben"));
+        }
         if (validatorJar != null) {
             FhirValidator validator = new FhirValidator(validatorJar, terminologyServer, terminologyCache);
             mode = validator.mode();

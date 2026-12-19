@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -52,8 +53,45 @@ public final class FhirValidator {
         this.validatorJar = Objects.requireNonNull(validatorJar);
         this.terminologyServer = terminologyServer;
         this.terminologyCache = terminologyCache;
-        this.javaExecutable = Path.of(ProcessHandle.current().info().command()
-                .orElse(Path.of(System.getProperty("java.home"), "bin", "java").toString()));
+        this.javaExecutable = javaExecutable();
+    }
+
+    /** File name of the validator shipped with the packaged application. */
+    public static final String BUNDLED_JAR = "validator/validator_cli.jar";
+
+    /**
+     * The validator shipped with the packaged application, if any: {@value #BUNDLED_JAR} next to the
+     * application launcher ({@code jpackage.app-path}) or one level above the application's jar.
+     */
+    public static Optional<Path> bundledJar() {
+        List<Path> roots = new ArrayList<>();
+        String appPath = System.getProperty("jpackage.app-path");
+        if (appPath != null && Path.of(appPath).getParent() != null) {
+            roots.add(Path.of(appPath).getParent());
+        }
+        try {
+            Path jar = Path.of(FhirValidator.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            if (jar.getParent() != null && jar.getParent().getParent() != null) {
+                roots.add(jar.getParent().getParent());
+            }
+        } catch (Exception e) {
+            // no code source location available; only the launcher path is checked
+        }
+        return roots.stream().map(r -> r.resolve(BUNDLED_JAR)).filter(Files::isRegularFile).findFirst();
+    }
+
+    /**
+     * The java launcher of the running runtime. In a packaged application the current process is
+     * the application launcher, not java, so the runtime's own bin directory is checked first.
+     */
+    static Path javaExecutable() {
+        Path bin = Path.of(System.getProperty("java.home"), "bin");
+        for (String name : List.of("java.exe", "java")) {
+            if (Files.isRegularFile(bin.resolve(name))) {
+                return bin.resolve(name);
+            }
+        }
+        return Path.of(ProcessHandle.current().info().command().orElse("java"));
     }
 
     public String mode() {
