@@ -10,7 +10,7 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;MCH;;;28539-5;MCH [Entitic mass];MCH (mittleres zelluläres Hämoglobin);equivalent;;
 ;MCHC;;;28540-3;MCHC [Entitic Mass/volume] in Red Blood Cells;MCHC (mittlere zelluläre Hämoglobinkonzentration);equivalent;;
 ;RDW;;;30385-9;Erythrocyte [DistWidth] in Blood;RDW (Erythrozytenverteilungsbreite) -CV;equivalent;;
-;PLT;;;26515-7;Platelets [#/volume] in Blood;Thrombozyten /Blut;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), ohne Methode wie die uebrigen Zellzahlen
+;PLT;;;26515-7;Platelets [#/volume] in Blood;Thrombozyten;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), ohne Methode wie die uebrigen Zellzahlen
 ;MPV;;;32623-1;Platelet [Entitic mean volume] in Blood by Automated count;MPV (Mittleres Thrombozytenvolumen);equivalent;;
 ;WBC;;;26464-8;Leukocytes [#/volume] in Blood;Leukozyten;equivalent;;
 ;NEU;;;26499-4;Neutrophils [#/volume] in Blood;Neutrophile Granulozyten abs.;equivalent;;
@@ -23,7 +23,7 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;EOSR;;;26450-7;Eosinophils/Leukocytes in Blood;Eosinophile Granulozyten rel.;equivalent;;
 ;BASO;;;26444-0;Basophils [#/volume] in Blood;Basophile Granulozyten abs.;equivalent;;
 ;BASOR;;;30180-4;Basophils/Leukocytes in Blood;Basophile Granulozyten rel.;equivalent;;
-;IG;;;53115-2;Immature granulocytes [#/volume] in Blood by Automated count;Granulozyten, unreife abs.;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), Methode wie IGR
+;IG;;;53115-2;Immature granulocytes [#/volume] in Blood by Automated count;Unreife neutrophile Granulozyten abs.;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), Methode wie IGR
 ;IGR;;;71695-1;Immature granulocytes/Leukocytes in Blood by Automated count;Granulozyten unreif relativ;equivalent;;
 ;NA;;;2951-2;Sodium [Moles/volume] in Serum or Plasma;Natrium;equivalent;;
 ;K;;;2823-3;Potassium [Moles/volume] in Serum or Plasma;Kalium;equivalent;;
