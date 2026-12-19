@@ -1,4 +1,4 @@
-# Lokaler MOLIS-Analysecode (Block-ID) -> LOINC 2.83; Auswahl nach der WIGEV-LOINC-Goldliste 2.22, jeder Code gegen tx.fhir.org geprueft.
+# Lokaler MOLIS-Analysecode (Block-ID) -> LOINC 2.83; Auswahl nach der WIGEV-LOINC-Goldliste 2.22 und der ELGA-Zuordnung des Quellsystems, jeder Code gegen tx.fhir.org geprueft.
 # Enthaelt nur die Codes des Testkorpus (Haematologie und klinische Chemie aus anonymisierten Befunden).
 # Andere Fachbereiche (Gerinnung, Immunologie, Hormone) sind ausserhalb des Scopes und werden als nicht abgebildet protokolliert.
 # Spalten wie in der LX-Tabelle; local_code = Block-ID, Material steckt im Code (Serum, EDTA-Blut, Urin).
@@ -10,7 +10,7 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;MCH;;;28539-5;MCH [Entitic mass];MCH (mittleres zelluläres Hämoglobin);equivalent;;
 ;MCHC;;;28540-3;MCHC [Entitic Mass/volume] in Red Blood Cells;MCHC (mittlere zelluläre Hämoglobinkonzentration);equivalent;;
 ;RDW;;;30385-9;Erythrocyte [DistWidth] in Blood;RDW (Erythrozytenverteilungsbreite) -CV;equivalent;;
-;PLT;;;777-3;Platelets [#/volume] in Blood by Automated count;Thrombozyten /Blut;equivalent;;
+;PLT;;;26515-7;Platelets [#/volume] in Blood;Thrombozyten /Blut;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), ohne Methode wie die uebrigen Zellzahlen
 ;MPV;;;32623-1;Platelet [Entitic mean volume] in Blood by Automated count;MPV (Mittleres Thrombozytenvolumen);equivalent;;
 ;WBC;;;26464-8;Leukocytes [#/volume] in Blood;Leukozyten;equivalent;;
 ;NEU;;;26499-4;Neutrophils [#/volume] in Blood;Neutrophile Granulozyten abs.;equivalent;;
@@ -23,7 +23,7 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;EOSR;;;26450-7;Eosinophils/Leukocytes in Blood;Eosinophile Granulozyten rel.;equivalent;;
 ;BASO;;;26444-0;Basophils [#/volume] in Blood;Basophile Granulozyten abs.;equivalent;;
 ;BASOR;;;30180-4;Basophils/Leukocytes in Blood;Basophile Granulozyten rel.;equivalent;;
-;IG;;;51584-1;Immature granulocytes [#/volume] in Blood;Granulozyten, unreife abs.;equivalent;;
+;IG;;;53115-2;Immature granulocytes [#/volume] in Blood by Automated count;Granulozyten, unreife abs.;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), Methode wie IGR
 ;IGR;;;71695-1;Immature granulocytes/Leukocytes in Blood by Automated count;Granulozyten unreif relativ;equivalent;;
 ;NA;;;2951-2;Sodium [Moles/volume] in Serum or Plasma;Natrium;equivalent;;
 ;K;;;2823-3;Potassium [Moles/volume] in Serum or Plasma;Kalium;equivalent;;
@@ -34,7 +34,7 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;HAIND;;;46424-8;Hemolysis interference index of Serum or Plasma;Hämolysegrad Serumröhrchen;equivalent;1;
 ;ASAT;;;1920-8;Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma;ASAT (GOT);equivalent;;
 ;ALAT;;;1742-6;Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma;ALAT (GPT);equivalent;;
-;LDH;;;2532-0;Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma;LDH;equivalent;;LOINC-Status DISCOURAGED (methodenspezifische Codes empfohlen), Goldliste 2.22 führt diesen Code
+;LDH;;;14804-9;Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction;LDH;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), ersetzt 2532-0 (LOINC-Status DISCOURAGED)
 ;CK;;;2157-6;Creatine kinase [Enzymatic activity/volume] in Serum or Plasma;CK;equivalent;;
 ;GLU;;;2345-7;Glucose [Mass/volume] in Serum or Plasma;Glucose;equivalent;;
 ;PHOS;;;14879-1;Phosphate [Moles/volume] in Serum or Plasma;Phosphat;equivalent;;
@@ -65,20 +65,20 @@ local_variant;local_code;material;system;loinc;loinc_display;loinc_display_de;eq
 ;ALPA1;;;1869-7;Apolipoprotein A-I [Mass/volume] in Serum or Plasma;Apolipoprotein A1;equivalent;;
 ;ALPAB;;;1884-6;Apolipoprotein B [Mass/volume] in Serum or Plasma;Apolipoprotein B;equivalent;;
 ;LPA2;;;43583-4;Lipoprotein a [Moles/volume] in Serum or Plasma;Lipoprotein (a);equivalent;;
-;GFR;;;33914-3;Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M;Glomeruläre Filtrationsrate /1.7m2 KO (MDRD);equivalent;mL/min/{1.73_m2};LOINC-Status DISCOURAGED, Goldliste 2.22 führt diesen Code für MDRD
+;GFR;;;33914-3;Glomerular filtration rate [Volume Rate/Area] in Serum or Plasma by Creatinine-based formula (MDRD)/1.73 sq M;Glomeruläre Filtrationsrate /1.7m2 KO (MDRD);equivalent;mL/min/{1.73_m2};LOINC-Status DISCOURAGED, Goldliste 2.22 und ELGA-Zuordnung des Quellsystems fuehren diesen Code fuer MDRD
 ;NAU;;;2955-3;Sodium [Moles/volume] in Urine;Natrium /Urin;equivalent;;
 ;KU;;;2828-2;Potassium [Moles/volume] in Urine;Kalium /Urin;equivalent;;
 ;CAU;;;2004-0;Calcium [Moles/volume] in Urine;Calcium /Urin;equivalent;;
 ;CLU;;;2078-4;Chloride [Moles/volume] in Urine;Chlorid /Urin;equivalent;;
 ;PHOSU;;;13539-2;Phosphate [Moles/volume] in Urine;Phosphat /Urin;equivalent;;
 ;KREAU;;;2161-8;Creatinine [Mass/volume] in Urine;Kreatinin /Urin;equivalent;;
-;BUU;;;3092-4;Urea [Mass/volume] in Urine;Harnstoff /Urin;equivalent;;
+;BUU;;;3092-4;Urea [Mass/volume] in Urine;Harnstoff /Urin;equivalent;;ELGA-Zuordnung des Quellsystems nennt 3095-7 (Harnstoff-N), Befundname Harnstoff im Urin spricht fuer 3092-4 (GC-069)
 ;AMYU;;;1799-6;Amylase [Enzymatic activity/volume] in Urine;Alpha-Amylase /Urin;equivalent;;
 ;GLUU;;;2350-7;Glucose [Mass/volume] in Urine;Glucose /Urin;equivalent;;
 ;TPU;;;2888-6;Protein [Mass/volume] in Urine;Totalprotein /Urin;equivalent;;
 ;PKUQ;;;2890-2;Protein/Creatinine [Mass Ratio] in Urine;Totalprotein/Kreatinin-Ratio /U;equivalent;;
-;MALBU;;;14957-5;Microalbumin [Mass/volume] in Urine;Albumin /Urin;equivalent;;
-;AKUQ;;;14959-1;Microalbumin/Creatinine [Mass Ratio] in Urine;Mikroalbumin/Kreatinin-Ratio /Urin;equivalent;;
+;MALBU;;;1754-1;Albumin [Mass/volume] in Urine;Albumin /Urin;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), Befundname Albumin im Urin
+;AKUQ;;;9318-7;Albumin/Creatinine [Mass Ratio] in Urine;Albumin/Kreatinin-Ratio /Urin;equivalent;;wie die ELGA-Zuordnung des Quellsystems (GC-069), Befundname Albumin/Kreatinin-Quotient
 ;HSU;;;3086-6;Urate [Mass/volume] in Urine;Harnsäure /Urin;equivalent;;
 ;FIB;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
 ;TPZ;;;;;;unmatched;;ausserhalb des Scopes (Gerinnung, E-34)
