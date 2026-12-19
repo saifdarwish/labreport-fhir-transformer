@@ -29,6 +29,7 @@ public final class FhirValidator {
     private final Path validatorJar;
     private final String terminologyServer;
     private final Path javaExecutable;
+    private final Path terminologyCache;
 
     /**
      * @param validatorJar      path to validator_cli.jar
@@ -36,8 +37,21 @@ public final class FhirValidator {
      *                          structure-only validation
      */
     public FhirValidator(Path validatorJar, String terminologyServer) {
+        this(validatorJar, terminologyServer, null);
+    }
+
+    /**
+     * @param validatorJar      path to validator_cli.jar
+     * @param terminologyServer terminology server URL, or {@code null} for an offline,
+     *                          structure-only validation
+     * @param terminologyCache  directory for cached terminology server responses, or
+     *                          {@code null} for the validator's default location; a fixed
+     *                          directory makes measurement runs reproducible
+     */
+    public FhirValidator(Path validatorJar, String terminologyServer, Path terminologyCache) {
         this.validatorJar = Objects.requireNonNull(validatorJar);
         this.terminologyServer = terminologyServer;
+        this.terminologyCache = terminologyCache;
         this.javaExecutable = Path.of(ProcessHandle.current().info().command()
                 .orElse(Path.of(System.getProperty("java.home"), "bin", "java").toString()));
     }
@@ -61,6 +75,10 @@ public final class FhirValidator {
                     "-ig", IG,
                     "-tx", terminologyServer == null ? "n/a" : terminologyServer,
                     "-output", output.toString()));
+            if (terminologyCache != null) {
+                cmd.add("-txCache");
+                cmd.add(terminologyCache.toString());
+            }
             Process p = new ProcessBuilder(cmd)
                     .redirectErrorStream(true)
                     .redirectOutput(dir.resolve("validator.log").toFile())

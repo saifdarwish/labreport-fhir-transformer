@@ -322,6 +322,7 @@ public final class BundleBuilder {
             OffsetDateTime collected = collectedAt(r);
             if (r.measuredAt() != null) {
                 o.setEffective(dateTime(r.measuredAt()));
+                log.add(scope, "effective", Outcome.MAPPED, "Messzeit");
             } else if (collected != null) {
                 // the EU profile requires effective[x]; the collection time is the clinically relevant time
                 o.setEffective(dateTime(collected));

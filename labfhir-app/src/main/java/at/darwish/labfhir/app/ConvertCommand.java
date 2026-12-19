@@ -41,6 +41,15 @@ public class ConvertCommand implements Callable<Integer> {
     @Option(names = "--report", description = "Zusaetzlich einen HTML-Bericht schreiben")
     Path htmlReport;
 
+    @Option(names = "--tx-cache", description = "Ordner fuer den Zwischenspeicher des Terminologieservers")
+    Path terminologyCache;
+
+    @Option(names = "--protocol", description = "Transformations-Protokoll vollstaendig als CSV schreiben")
+    Path protocolCsv;
+
+    @Option(names = "--issues", description = "Meldungen des Validators als CSV schreiben")
+    Path issuesCsv;
+
     @Override
     public Integer call() throws Exception {
         Transformer.Result result = new Transformer().convert(input, source, codeTable);
@@ -60,7 +69,7 @@ public class ConvertCommand implements Callable<Integer> {
         ValidationResult validation = null;
         String mode = null;
         if (validatorJar != null) {
-            FhirValidator validator = new FhirValidator(validatorJar, terminologyServer);
+            FhirValidator validator = new FhirValidator(validatorJar, terminologyServer, terminologyCache);
             mode = validator.mode();
             System.out.println("Validierung " + mode + " ...");
             validation = validator.validate(out.bundle());
@@ -72,11 +81,32 @@ public class ConvertCommand implements Callable<Integer> {
                 }
             }
         }
+        if (protocolCsv != null) {
+            StringBuilder csv = new StringBuilder("bereich;element;ergebnis;detail\n");
+            for (TransformationLog.Entry e : out.log().entries()) {
+                csv.append(csvField(e.scope())).append(';').append(csvField(e.item())).append(';')
+                        .append(e.outcome()).append(';').append(csvField(e.detail())).append('\n');
+            }
+            Files.writeString(protocolCsv, csv, StandardCharsets.UTF_8);
+        }
+        if (issuesCsv != null && validation != null) {
+            StringBuilder csv = new StringBuilder("schweregrad;ort;meldung\n");
+            for (ValidationResult.Issue i : validation.issues()) {
+                csv.append(i.severity()).append(';').append(csvField(i.location())).append(';')
+                        .append(csvField(i.message())).append('\n');
+            }
+            Files.writeString(issuesCsv, csv, StandardCharsets.UTF_8);
+        }
         if (htmlReport != null) {
             Files.writeString(htmlReport, HtmlReport.render(result.report(), out.bundle(), out.log(), validation, mode),
                     StandardCharsets.UTF_8);
             System.out.println("HTML-Bericht geschrieben: " + htmlReport);
         }
         return validation == null || validation.isValid() ? 0 : 2;
+    }
+
+    /** Keeps one CSV field on one line and free of the separator. */
+    private static String csvField(String value) {
+        return value == null ? "" : value.replace(';', ',').replace('\n', ' ').replace('\r', ' ');
     }
 }

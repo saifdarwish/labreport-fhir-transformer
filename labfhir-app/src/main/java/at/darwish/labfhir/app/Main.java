@@ -1,6 +1,7 @@
 package at.darwish.labfhir.app;
 
 import at.darwish.labfhir.app.gui.MainWindow;
+import at.darwish.labfhir.core.adapter.SourceFormatException;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 
@@ -20,8 +21,21 @@ public class Main implements Runnable {
             MainWindow.launch();
             return;
         }
-        int exitCode = new CommandLine(new Main()).execute(args);
+        int exitCode = commandLine().execute(args);
         System.exit(exitCode);
+    }
+
+    /** Command line with error handling: unreadable input ends with a message, not a stack trace. */
+    static CommandLine commandLine() {
+        return new CommandLine(new Main())
+                .setExecutionExceptionHandler((ex, cmd, parsed) -> {
+                    if (ex instanceof SourceFormatException) {
+                        // invalid input is an expected case: report it without a stack trace
+                        cmd.getErr().println("Befund nicht lesbar: " + ex.getMessage());
+                        return 1;
+                    }
+                    throw ex;
+                });
     }
 
     @Override

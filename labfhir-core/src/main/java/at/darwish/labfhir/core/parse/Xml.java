@@ -31,7 +31,10 @@ public final class Xml {
             f.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
             f.setXIncludeAware(false);
             f.setExpandEntityReferences(false);
-            return f.newDocumentBuilder().parse(in);
+            var builder = f.newDocumentBuilder();
+            // errors are reported through the exception, not printed to the console
+            builder.setErrorHandler(new org.xml.sax.helpers.DefaultHandler());
+            return builder.parse(in);
         } catch (ParserConfigurationException e) {
             throw new IllegalStateException("XML parser not available", e);
         }

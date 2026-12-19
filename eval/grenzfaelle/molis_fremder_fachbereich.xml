@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetischer Grenzfall: Fachbereich ausserhalb des Umfangs (Mikrobiologie). Alle Werte sind erfunden. -->
+<Report documentID="1_RPT0000001.1" application="MOLIS" documentKey="LAAB010001" documentKey1="9000000001" language="de">
+	<ReportData>
+		<Header>
+			<Request status="notvalidated" statusv2="notvalidated">
+				<InternalID lid="LA" lperiod="AB01" ordnb="0001">LA AB01 0001</InternalID>
+				<ID>9000000001</ID>
+				<Reception date="20261201" time="081500" />
+				<Generation date="20261201" time="093000" />
+			</Request>
+			<Requestor>
+				<Code>TEST</Code>
+				<Name>Testambulanz</Name>
+				<Address>Teststrasse 1</Address>
+				<Zip>1000</Zip>
+				<City>Teststadt</City>
+			</Requestor>
+			<Patient>
+				<ID>1000001</ID>
+				<Name1>MUSTER, MAX</Name1>
+				<GivenName>MAX</GivenName>
+				<FamilyName>MUSTER</FamilyName>
+				<DOB age="046">19800101</DOB>
+				<Gender code="M">M</Gender>
+			</Patient>
+			<Samples count="3">
+				<Sample specimenCode="E" name="EDTA BLUT" specimenIdx="1" specimenCount="1">EDTA Blut</Sample>
+				<Sample specimenCode="S" name="SERUM" specimenIdx="1" specimenCount="1">Serum</Sample>
+				<Sample specimenCode="CIT" name="CITRATBLUT" specimenIdx="1" specimenCount="1">Citratblut</Sample>
+			</Samples>
+			<Sender>
+				<Code>LAB</Code>
+				<Name>Testlabor</Name>
+				<City>Teststadt</City>
+				<Country>AT</Country>
+			</Sender>
+		</Header>
+		<Body>
+			<Section id="HAEMATOLOGIE" code="25">
+				<Group id="BLUTBILD" code="2510">
+					<Block efmt="A" id="RBC">
+						<Name>Erythrozyten</Name>
+						<Result classifmin1="4.4" classifmax1="5.7" validation="f">5.10</Result>
+						<Unit>T/L</Unit>
+						<ReferenceRange>4.40 - 5.70</ReferenceRange>
+						<CDA nbint="101" mat="E" res_type="N" res_state="4" mat_name="EDTA Blut" />
+						<SampleId>900000000101</SampleId>
+						<RefNeu fmt="A"><p1>4.40</p1><p2>-</p2><p3>5.70</p3><unit>T/L</unit></RefNeu>
+					</Block>
+					<Block efmt="A" id="HGB">
+						<Name>Haemoglobin</Name>
+						<Result classifmin1="13.5" classifmax1="17.5" validation="f" pathologyflag="L">12.9</Result>
+						<Unit>g/dL</Unit>
+						<ReferenceRange>13.5 - 17.5</ReferenceRange>
+						<CDA nbint="102" mat="E" res_type="N" res_state="4" mat_name="EDTA Blut" />
+						<SampleId>900000000101</SampleId>
+						<RefNeu fmt="A"><p1>13.5</p1><p2>-</p2><p3>17.5</p3><unit>g/dL</unit></RefNeu>
+					</Block>
+					<Block efmt="A" id="WBC">
+						<Name>Leukozyten</Name>
+						<Result classifmin1="4.0" classifmax1="10.0" validation="f">6.20</Result>
+						<Unit>G/L</Unit>
+						<ReferenceRange>4.00 - 10.00</ReferenceRange>
+						<CDA nbint="103" mat="E" res_type="N" res_state="4" mat_name="EDTA Blut" />
+						<SampleId>900000000101</SampleId>
+						<RefNeu fmt="A"><p1>4.00</p1><p2>-</p2><p3>10.00</p3><unit>G/L</unit></RefNeu>
+					</Block>
+				</Group>
+			</Section>
+			<Section id="GERINNUNG" code="30">
+				<Group code="3020">
+					<Block efmt="T" id="INR">
+						<Name>International Normalized Ratio INR</Name>
+						<Result>folgt</Result>
+						<CDA nbint="201" mat="CIT" res_type="N" res_state="0" mat_name="Citratblut" />
+						<SampleId>900000000103</SampleId>
+						<RefNeu fmt="A"><p1 /><p2>-</p2><p3 /><unit /></RefNeu>
+					</Block>
+				</Group>
+			</Section>
+			<Section id="CHEMIE" code="35">
+				<Group id="ELEKTROLYTE SPURENELEMENTE" code="3520">
+					<Block efmt="A" id="NA">
+						<Name>Natrium</Name>
+						<Result classifmin1="136.0" classifmax1="145.0" validation="f">140</Result>
+						<Unit>mmol/L</Unit>
+						<ReferenceRange>136 - 145</ReferenceRange>
+						<CDA nbint="301" mat="S" res_type="N" res_state="4" mat_name="Serum" />
+						<SampleId>900000000102</SampleId>
+						<RefNeu fmt="A"><p1>136</p1><p2>-</p2><p3>145</p3><unit>mmol/L</unit></RefNeu>
+					</Block>
+					<Block efmt="A" id="CAALB">
+						<Name>Kalzium (Albumin korrigiert)</Name>
+						<Result validation="f">2.35</Result>
+						<Unit>mmol/L</Unit>
+						<Comment>auf 40 g/L Albumin korrigiert</Comment>
+						<CDA nbint="302" mat="0" res_type="N" res_state="4" mat_name="" />
+						<RefNeu fmt="A"><p1 /><p2>-</p2><p3 /><unit>mmol/L</unit></RefNeu>
+					</Block>
+				</Group>
+				<Group id="SUBSTRATE METABOLITE" code="3530">
+					<Block efmt="A" id="KREA">
+						<Name>Kreatinin <Bold>&#167;</Bold></Name>
+						<Result classifmin1="0.7" classifmax1="1.2" validation="f">0.95</Result>
+						<Unit>mg/dL</Unit>
+						<ReferenceRange>0.70 - 1.20</ReferenceRange>
+						<CDA nbint="303" mat="S" res_type="N" res_state="4" mat_name="Serum" />
+						<SampleId>900000000102</SampleId>
+						<RefNeu fmt="A"><p1>0.70</p1><p2>-</p2><p3>1.20</p3><unit>mg/dL</unit></RefNeu>
+					</Block>
+					<Block efmt="T" id="GBIL">
+						<Name>Gesamt Bilirubin</Name>
+						<Result classifmin1="0.0" classifmax1="1.2">folgt</Result>
+						<CDA nbint="304" mat="S" res_type="N" res_state="0" mat_name="Serum" />
+						<SampleId>900000000102</SampleId>
+						<RefNeu fmt="A"><p1 /><p2>-</p2><p3 /><unit /></RefNeu>
+					</Block>
+				</Group>
+				<Group id="ENZYME" code="3540">
+					<Block efmt="A" id="ASAT">
+						<Name>ASAT (GOT)</Name>
+						<Result classifmin1="0.0" classifmax1="50.0" validation="f">22</Result>
+						<Unit>U/L</Unit>
+						<ReferenceRange>&lt; 50</ReferenceRange>
+						<CDA nbint="305" mat="S" res_type="N" res_state="4" mat_name="Serum" />
+						<SampleId>900000000102</SampleId>
+						<RefNeu fmt="C"><p2>&lt;</p2><p3>50</p3><unit>U/L</unit></RefNeu>
+					</Block>
+				</Group>
+				<Group id="STOFFWECHSELDIAGNOSTIK" code="3550">
+					<Block efmt="A" id="HDL">
+						<Name>HDL - Cholesterin</Name>
+						<Result classifmin1="55.0" classifmax1="9999.0" validation="f" pathologyflag="L">48</Result>
+						<Unit>mg/dL</Unit>
+						<ReferenceRange>&gt; 55</ReferenceRange>
+						<CDA nbint="306" mat="S" res_type="N" res_state="4" mat_name="Serum" />
+						<SampleId>900000000102</SampleId>
+						<RefNeu fmt="C"><p2>&gt;</p2><p3>55</p3><unit>mg/dL</unit></RefNeu>
+					</Block>
+					<Block efmt="A" id="LDL">
+						<Name>LDL - Cholesterin errechnet</Name>
+						<Result classifmin1="0.0" classifmax1="116.0" validation="f">90</Result>
+						<Unit>mg/dL</Unit>
+						<ReferenceRange>Zielwert bei niedrigem Risiko &lt; 116 mg/dL<LineBreak />Zielwert bei hohem Risiko &lt; 70 mg/dL</ReferenceRange>
+						<CDA nbint="307" mat="S" res_type="N" res_state="4" mat_name="Serum" />
+						<RefNeu fmt="D" />
+					</Block>
+				</Group>
+			</Section>
+			<Section id="MIKROBIOLOGIE" code="60">
+				<Group code="6010">
+					<Block efmt="T" id="KULT">
+						<Name>Kultur</Name>
+						<Result validation="f">kein Wachstum</Result>
+						<CDA nbint="601" mat="U" res_type="T" res_state="4" mat_name="Harn" />
+						<RefNeu fmt="D"><p1 /><p2 /><p3 /><unit /></RefNeu>
+					</Block>
+				</Group>
+			</Section>
+		</Body>
+		<SpecialData>
+			<AKHSpecific>
+				<BefundTyp name="Laborbefund" />
+				<ValidationText>Technisch freigegeben - teilfertig</ValidationText>
+			</AKHSpecific>
+		</SpecialData>
+		<Xtratxt>
+			<Disclaimer>Synthetischer Testbefund.</Disclaimer>
+		</Xtratxt>
+	</ReportData>
+</Report>
